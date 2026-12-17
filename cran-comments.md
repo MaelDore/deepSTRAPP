@@ -29,13 +29,7 @@ Availability using Additional_repositories specification:
      Status: 403
      Message: Forbidden
   
-> Found the following (possibly) invalid DOIs:
-    DOI: https://doi.org/10.1111/2041-210x.70451
-      From: inst/CITATION
-      Status: 404
-      Message: Not Found
-      
- Both URL are valid. They cannot be accessed for automatic checking as they are protected against connection from bots.
+ This URL is valid. It cannot be accessed for automatic checking as it is protected against connection from bots.
    
 * Note 2:
 
