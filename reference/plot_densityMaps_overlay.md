@@ -145,7 +145,7 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
     return_model_selection_df = TRUE) 
 #> Warning: Entries in 'tip_data' were reordered to match 'phylo$tip.label.
 #> 
-#> 2026-11-20 01:04:09.432818 - Fit 5 evolutionary model(s): ER, SYM, ARD, meristic, matrix.
+#> 2026-12-17 11:08:35.428594 - Fit 5 evolutionary model(s): ER, SYM, ARD, meristic, matrix.
 #> 
 #> ------ ARD model ------ 
 #> 
@@ -219,8 +219,8 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
 #> Convergence diagnostics:
 #>  optimization iterations = 100
 #>  failed iterations = 0
-#>  number of iterations with same best fit = 36
-#>  frequency of best fit = 0.360
+#>  number of iterations with same best fit = 31
+#>  frequency of best fit = 0.310
 #> 
 #>  object summary:
 #>  'lik' -- likelihood function
@@ -233,9 +233,9 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
 #> GEIGER-fitted comparative model of discrete data
 #>  fitted Q matrix:
 #>                    bite        kiss     suction
-#>     bite    -0.05519362  0.05519362  0.00000000
-#>     kiss     0.05519362 -0.09295035  0.03775673
-#>     suction  0.00000000  0.03775673 -0.03775673
+#>     bite    -0.05519365  0.05519365  0.00000000
+#>     kiss     0.05519365 -0.09295038  0.03775672
+#>     suction  0.00000000  0.03775672 -0.03775672
 #> 
 #>  model summary:
 #>  log-likelihood = -63.667544
@@ -246,8 +246,8 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
 #> Convergence diagnostics:
 #>  optimization iterations = 100
 #>  failed iterations = 0
-#>  number of iterations with same best fit = 77
-#>  frequency of best fit = 0.770
+#>  number of iterations with same best fit = 73
+#>  frequency of best fit = 0.730
 #> 
 #>  object summary:
 #>  'lik' -- likelihood function
@@ -261,7 +261,7 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
 #>  fitted Q matrix:
 #>                   bite        kiss     suction
 #>     bite    0.00000000  0.00000000  0.00000000
-#>     kiss    0.02464787 -0.06273438  0.03808651
+#>     kiss    0.02464787 -0.06273437  0.03808651
 #>     suction 0.00000000  0.03808651 -0.03808651
 #> 
 #>  model summary:
@@ -273,8 +273,8 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
 #> Convergence diagnostics:
 #>  optimization iterations = 100
 #>  failed iterations = 0
-#>  number of iterations with same best fit = 45
-#>  frequency of best fit = 0.450
+#>  number of iterations with same best fit = 51
+#>  frequency of best fit = 0.510
 #> 
 #>  object summary:
 #>  'lik' -- likelihood function
@@ -282,7 +282,7 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
 #>  'res' -- optimization iteration summary
 #>  'opt' -- maximum likelihood parameter estimates
 #> 
-#> 2026-11-20 01:04:34.808484 - Compare model fits.
+#> 2026-12-17 11:09:09.658036 - Compare model fits.
 #> 
 #>             model      logL k      AIC     AICc delta_AICc Akaike_weights rank
 #> ER             ER -63.78440 1 129.5688 129.6366   0.000000           62.3    1
@@ -290,7 +290,7 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
 #> ARD           ARD -62.75870 6 137.5174 139.0729   9.436348            0.6    5
 #> meristic meristic -63.66754 2 131.3351 131.5420   1.905384           24.0    2
 #> matrix     matrix -65.71801 2 135.4360 135.6429   6.006319            3.1    4
-#> 2026-11-20 01:04:34.809443 - Run simulations for stochastic mapping.
+#> 2026-12-17 11:09:09.659421 - Run simulations for stochastic mapping.
 #> 
 #> make.simmap is sampling character histories conditioned on
 #> the transition matrix
@@ -306,17 +306,17 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
 #>      bite      kiss   suction 
 #> 0.3333333 0.3333333 0.3333333 
 #> Done.
-#> 2026-11-20 01:05:00.77631 - Extract ACE as posterior sampling from stochastic mapping.
-#> 2026-11-20 01:05:01.907891 - Create densityMaps by summarizing simulations of evolutionary history (simmaps).
+#> 2026-12-17 11:09:47.338273 - Extract ACE as posterior sampling from stochastic mapping.
+#> 2026-12-17 11:09:48.789326 - Create densityMaps by summarizing simulations of evolutionary history (simmaps).
 #> 
-#> 2026-11-20 01:05:13.511372 - Posterior probability computed for edge n°100/120
-#> 2026-11-20 01:05:17.462276 - Posterior probabilities computed for State = bite - n°1/3
-#> 2026-11-20 01:05:29.675785 - Posterior probability computed for edge n°100/120
-#> 2026-11-20 01:05:33.788429 - Posterior probabilities computed for State = kiss - n°2/3
-#> 2026-11-20 01:05:45.868132 - Posterior probability computed for edge n°100/120
-#> 2026-11-20 01:05:49.632457 - Posterior probabilities computed for State = suction - n°3/3
+#> 2026-12-17 11:10:05.223034 - Posterior probability computed for edge n°100/120
+#> 2026-12-17 11:10:10.655405 - Posterior probabilities computed for State = bite - n°1/3
+#> 2026-12-17 11:10:27.900396 - Posterior probability computed for edge n°100/120
+#> 2026-12-17 11:10:33.099655 - Posterior probabilities computed for State = kiss - n°2/3
+#> 2026-12-17 11:10:49.122132 - Posterior probability computed for edge n°100/120
+#> 2026-12-17 11:10:54.543722 - Posterior probabilities computed for State = suction - n°3/3
 #> 
-#> 2026-11-20 01:05:49.632682 - Plot a unique densityMap with for all states overlaid.
+#> 2026-12-17 11:10:54.543945 - Plot a unique densityMap with for all states overlaid.
 
 
 # Load directly output

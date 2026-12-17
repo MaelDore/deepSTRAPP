@@ -31,7 +31,7 @@ to produce a densityMap for each state/range.
 
     <a class="navbar-brand me-2" href="../index.html">deepSTRAPP</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -152,7 +152,9 @@ Names should be ordered as the tip labels in the phylogeny found in <code>phylo$
 For biogeographic data, ranges should follow the coding scheme of BioGeoBEARS with a unique CAPITAL letter per unique area
 (ex: A, B), combined to form multi-area ranges (Ex: AB). Alternatively, you can provide tip_data as a matrix or data.frame of
 binary presence/absence in each area (coded as unique CAPITAL letter). In this case, columns are unique areas, rows are taxa,
-and values are integer (0/1) signaling absence or presence of the taxa in the area.</p></dd>
+and values are integer (0/1) signaling absence or presence of the taxa in the area.
+The unique areas used for modeling are all the areas found in the ranges, which means that an area can be found only within multi-area ranges
+(Ex: tips in 'BC', but no tips in 'C', yet the area C will be accounted for).</p></dd>
 
 
 <dt id="arg-trait-data-type">trait_data_type<a class="anchor" aria-label="anchor" href="#arg-trait-data-type"></a></dt>
@@ -311,11 +313,15 @@ but including all ranges observed in the simmaps, including the multi-area range
 for unique areas only (e.g., A and B), with multi-area ranges split across the unique areas they encompass.</p></li>
 </ul><p>If <code>return_BSM = TRUE</code>, (Only for biogeographic data)</p><ul><li><p><code>$BSM_output</code> List of two lists that contains summary information of cladogenetic (<code>$RES_caldo_events_tables</code>) and anagenetic (<code>$RES_ana_events_tables</code>) events
 recording across the N simulations of biogeographic histories performed during Biogeographic Stochastic Mapping (BSM).
-Each element of the list is a data.frame recording events occurring during one simulation.</p></li>
+Each element of the list is a data.frame recording events occurring during one simulation.
+Node numbers follow the numbering used by BioGeoBEARS (as <code><a href="https://rdrr.io/pkg/ape/man/read.tree.html" class="external-link">ape::read.tree()</a></code>), which may differ from the numbering of <code>phylo</code> (see Notes on the node numbering).</p></li>
 </ul><p>If <code>return_simmaps = TRUE</code>, (Only for categorical and biogeographic data)</p><ul><li><p><code>$simmaps</code> List that contains as many objects of class <code>"simmap"</code> that <code>nb_simulations</code> were requested.
 Each simmap object is a phylogeny with one simulated discrete character/geographic evolutionary history (i.e., transitions in character states/geographic ranges) mapped along branches.
-This is needed to be able to track which simulated history provided which trait data in downstream analyses, although it may create voluminous objects.</p></li>
-</ul><p>If <code>return_best_model_fit = TRUE</code>,</p><ul><li><p><code>$best_model_fit</code> List that provides the output of the best fitting model.</p></li>
+This is needed to be able to track which simulated history provided which trait data in downstream analyses, although it may create voluminous objects.
+The simmaps follow the node numbering and the order of the edges of <code>phylo</code>.</p></li>
+</ul><p>If <code>return_best_model_fit = TRUE</code>,</p><ul><li><p><code>$best_model_fit</code> List that provides the output of the best fitting model.
+For biogeographic data, the node numbers (e.g., rows of the ancestral range estimates) follow the numbering used by BioGeoBEARS (as <code><a href="https://rdrr.io/pkg/ape/man/read.tree.html" class="external-link">ape::read.tree()</a></code>),
+which may differ from the numbering of <code>phylo</code> (see Notes on the node numbering).</p></li>
 </ul><p>If <code>model_selection_df = TRUE</code>,</p><ul><li><p><code>$model_selection_df</code> Data.frame that summarizes model comparisons used to select the best fitting model.</p></li>
 </ul><p>For biogeographic data, the function also produces input and output files associated with BioGeoBEARS and stored in the directory
 specified in <code>BioGeoBEARS_directory_path</code>. The directory and its content are kept if <code>keep_BioGeoBEARS_files = TRUE</code></p>
@@ -373,6 +379,18 @@ See for instance, <a href="http://phylo.wikidot.com/biogeobears" class="external
 Please install it manually from: <a href="https://github.com/nmatzke/BioGeoBEARS" class="external-link">https://github.com/nmatzke/BioGeoBEARS</a>.</p>
     </div>
     <div class="section level2">
+    <h2 id="notes-on-the-node-numbering-for-biogeographic-data">Notes on the node numbering for biogeographic data<a class="anchor" aria-label="anchor" href="#notes-on-the-node-numbering-for-biogeographic-data"></a></h2>
+    <p>BioGeoBEARS reads phylogenies from Newick files, so it numbers the nodes (and orders the edges) as <code><a href="https://rdrr.io/pkg/ape/man/read.tree.html" class="external-link">ape::read.tree()</a></code> does.
+If <code>phylo</code> has the same topology but another numbering of its internal nodes (e.g., a tree whose edges are not in cladewise order),
+the models and stochastic maps are computed on the re-imported phylogeny (following BioGeoBEARS usage),
+but the results are renumbered to match <code>phylo</code>. Therefore, <code>$simmaps</code>, <code>$densityMaps</code>, <code>$densityMaps_all_ranges</code> and <code>$ace</code>
+always follow the node numbering (and the order of the edges) of <code>phylo</code>, whatever its numbering.
+However, <code>$BSM_output</code> and <code>$best_model_fit</code> are returned as produced by BioGeoBEARS, with its own node numbering.
+Those outputs can be used with <code><a href="convert_BSM_to_simmap.html">convert_BSMs_to_simmaps()</a></code>, which handles the numbering and ensure proper matching with <code>phylo</code>,
+but their node numbers (e.g., in the tables of events, or in the rows of the ancestral range estimates of the model fit)
+should not be matched directly with the nodes of <code>phylo</code> unless <code>phylo</code> has the same numbering as <code>ape::read.tree(text = ape::write.tree(phylo))</code>.</p>
+    </div>
+    <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>For macroevolutionary models in geiger: Pennell, M. W., Eastman, J. M., Slater, G. J., Brown, J. W., Uyeda, J. C., FitzJohn, R. G., ... &amp; Harmon, L. J. (2014).
 geiger v2. 0: an expanded suite of methods for fitting macroevolutionary models to phylogenetic trees. Bioinformatics, 30(15), 2216-2218.
@@ -428,7 +446,7 @@ Systematic Biology, syag031. <a href="https://doi.org/10.1093/sysbio/syag031" cl
 <span class="r-in"><span>   verbose <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Entries in 'tip_data' were reordered to match 'phylo$tip.label.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-11-20 01:05:55.590103 - Fit 4 evolutionary model(s): BM, OU, lambda, kappa.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:11:02.428178 - Fit 4 evolutionary model(s): BM, OU, lambda, kappa.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> GEIGER-fitted comparative model of continuous data</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  fitted ‘BM’ model parameters:</span>
@@ -468,8 +486,8 @@ Systematic Biology, syag031. <a href="https://doi.org/10.1093/sysbio/syag031" cl
 <span class="r-out co"><span class="r-pr">#&gt;</span> Convergence diagnostics:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	optimization iterations = 200</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	failed iterations = 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 	number of iterations with same best fit = 10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 	frequency of best fit = 0.050</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	number of iterations with same best fit = 15</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	frequency of best fit = 0.075</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  object summary:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	'lik' -- likelihood function</span>
@@ -492,8 +510,8 @@ Systematic Biology, syag031. <a href="https://doi.org/10.1093/sysbio/syag031" cl
 <span class="r-out co"><span class="r-pr">#&gt;</span> Convergence diagnostics:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	optimization iterations = 200</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	failed iterations = 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 	number of iterations with same best fit = 49</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 	frequency of best fit = 0.245</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	number of iterations with same best fit = 52</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	frequency of best fit = 0.260</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  object summary:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	'lik' -- likelihood function</span>
@@ -503,9 +521,9 @@ Systematic Biology, syag031. <a href="https://doi.org/10.1093/sysbio/syag031" cl
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> GEIGER-fitted comparative model of continuous data</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  fitted ‘kappa’ model parameters:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 	kappa = 0.020831</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 	sigsq = 1067.985915</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 	z0 = 79.660028</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	kappa = 0.020835</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	sigsq = 1067.973334</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	z0 = 79.660043</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  model summary:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	log-likelihood = -329.098433</span>
@@ -516,8 +534,8 @@ Systematic Biology, syag031. <a href="https://doi.org/10.1093/sysbio/syag031" cl
 <span class="r-out co"><span class="r-pr">#&gt;</span> Convergence diagnostics:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	optimization iterations = 200</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	failed iterations = 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 	number of iterations with same best fit = 34</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 	frequency of best fit = 0.170</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	number of iterations with same best fit = 21</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	frequency of best fit = 0.105</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  object summary:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	'lik' -- likelihood function</span>
@@ -525,7 +543,7 @@ Systematic Biology, syag031. <a href="https://doi.org/10.1093/sysbio/syag031" cl
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	'res' -- optimization iteration summary</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	'opt' -- maximum likelihood parameter estimates</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-11-20 01:05:59.217403 - Compare model fits.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:11:07.041608 - Compare model fits.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         model      logL k      AIC     AICc delta_AICc Akaike_weights rank</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> BM         BM -338.9352 2 681.8704 682.0773 17.7682886            0.0    4</span>
@@ -533,9 +551,9 @@ Systematic Biology, syag031. <a href="https://doi.org/10.1093/sysbio/syag031" cl
 <span class="r-out co"><span class="r-pr">#&gt;</span> lambda lambda -328.9440 3 663.8880 664.3090  0.0000000           38.6    1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> kappa   kappa -329.0984 3 664.1969 664.6179  0.3088913           33.1    2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-11-20 01:05:59.218745 - Infer Ancestral Character Estimates from the best fitting model: lambda.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:11:07.044018 - Infer Ancestral Character Estimates from the best fitting model: lambda.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-11-20 01:05:59.251581 - Create contMap of ML estimates by interpolating values along branches.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:11:07.099735 - Create contMap of ML estimates by interpolating values along branches.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Explore output</span></span></span>
@@ -636,7 +654,7 @@ Systematic Biology, syag031. <a href="https://doi.org/10.1093/sysbio/syag031" cl
 <span class="r-in"><span>    return_model_selection_df <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> </span></span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Entries in 'tip_data' were reordered to match 'phylo$tip.label.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-11-20 01:06:00.63887 - Fit 5 evolutionary model(s): ER, SYM, ARD, meristic, matrix.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:11:09.080204 - Fit 5 evolutionary model(s): ER, SYM, ARD, meristic, matrix.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ------ ARD model ------ </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -656,8 +674,8 @@ Systematic Biology, syag031. <a href="https://doi.org/10.1093/sysbio/syag031" cl
 <span class="r-out co"><span class="r-pr">#&gt;</span> Convergence diagnostics:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	optimization iterations = 100</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	failed iterations = 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 	number of iterations with same best fit = 5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 	frequency of best fit = 0.050</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	number of iterations with same best fit = 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	frequency of best fit = 0.020</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  object summary:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	'lik' -- likelihood function</span>
@@ -710,8 +728,8 @@ Systematic Biology, syag031. <a href="https://doi.org/10.1093/sysbio/syag031" cl
 <span class="r-out co"><span class="r-pr">#&gt;</span> Convergence diagnostics:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	optimization iterations = 100</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	failed iterations = 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 	number of iterations with same best fit = 34</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 	frequency of best fit = 0.340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	number of iterations with same best fit = 24</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	frequency of best fit = 0.240</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  object summary:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	'lik' -- likelihood function</span>
@@ -724,9 +742,9 @@ Systematic Biology, syag031. <a href="https://doi.org/10.1093/sysbio/syag031" cl
 <span class="r-out co"><span class="r-pr">#&gt;</span> GEIGER-fitted comparative model of discrete data</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  fitted Q matrix:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                    bite        kiss     suction</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     bite    -0.05519366  0.05519366  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     kiss     0.05519366 -0.09295038  0.03775672</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     suction  0.00000000  0.03775672 -0.03775672</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     bite    -0.05519363  0.05519363  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     kiss     0.05519363 -0.09295036  0.03775673</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     suction  0.00000000  0.03775673 -0.03775673</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  model summary:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	log-likelihood = -63.667544</span>
@@ -737,8 +755,8 @@ Systematic Biology, syag031. <a href="https://doi.org/10.1093/sysbio/syag031" cl
 <span class="r-out co"><span class="r-pr">#&gt;</span> Convergence diagnostics:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	optimization iterations = 100</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	failed iterations = 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 	number of iterations with same best fit = 73</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 	frequency of best fit = 0.730</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	number of iterations with same best fit = 81</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	frequency of best fit = 0.810</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  object summary:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	'lik' -- likelihood function</span>
@@ -750,10 +768,10 @@ Systematic Biology, syag031. <a href="https://doi.org/10.1093/sysbio/syag031" cl
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> GEIGER-fitted comparative model of discrete data</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  fitted Q matrix:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                   bite        kiss     suction</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     bite    0.00000000  0.00000000  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     kiss    0.02464787 -0.06273438  0.03808651</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     suction 0.00000000  0.03808651 -0.03808651</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                   bite        kiss    suction</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     bite    0.00000000  0.00000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     kiss    0.02464787 -0.06273437  0.0380865</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     suction 0.00000000  0.03808650 -0.0380865</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  model summary:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	log-likelihood = -65.718012</span>
@@ -764,8 +782,8 @@ Systematic Biology, syag031. <a href="https://doi.org/10.1093/sysbio/syag031" cl
 <span class="r-out co"><span class="r-pr">#&gt;</span> Convergence diagnostics:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	optimization iterations = 100</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	failed iterations = 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 	number of iterations with same best fit = 40</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 	frequency of best fit = 0.400</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	number of iterations with same best fit = 45</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 	frequency of best fit = 0.450</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  object summary:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	'lik' -- likelihood function</span>
@@ -773,7 +791,7 @@ Systematic Biology, syag031. <a href="https://doi.org/10.1093/sysbio/syag031" cl
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	'res' -- optimization iteration summary</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	'opt' -- maximum likelihood parameter estimates</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-11-20 01:06:25.601306 - Compare model fits.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:11:45.971603 - Compare model fits.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>             model      logL k      AIC     AICc delta_AICc Akaike_weights rank</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ER             ER -63.78440 1 129.5688 129.6366   0.000000           62.3    1</span>
@@ -781,7 +799,7 @@ Systematic Biology, syag031. <a href="https://doi.org/10.1093/sysbio/syag031" cl
 <span class="r-out co"><span class="r-pr">#&gt;</span> ARD           ARD -62.75870 6 137.5174 139.0729   9.436348            0.6    5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> meristic meristic -63.66754 2 131.3351 131.5420   1.905384           24.0    2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> matrix     matrix -65.71801 2 135.4360 135.6429   6.006319            3.1    4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-11-20 01:06:25.603724 - Run simulations for stochastic mapping.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:11:45.972964 - Run simulations for stochastic mapping.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> make.simmap is sampling character histories conditioned on</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> the transition matrix</span>
@@ -797,17 +815,17 @@ Systematic Biology, syag031. <a href="https://doi.org/10.1093/sysbio/syag031" cl
 <span class="r-out co"><span class="r-pr">#&gt;</span>      bite      kiss   suction </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 0.3333333 0.3333333 0.3333333 </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Done.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-11-20 01:06:53.461307 - Extract ACE as posterior sampling from stochastic mapping.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-11-20 01:06:54.764858 - Create densityMaps by summarizing simulations of evolutionary history (simmaps).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:12:23.316447 - Extract ACE as posterior sampling from stochastic mapping.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:12:24.832342 - Create densityMaps by summarizing simulations of evolutionary history (simmaps).</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-11-20 01:07:07.202716 - Posterior probability computed for edge n°100/120</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-11-20 01:07:11.075046 - Posterior probabilities computed for State = bite - n°1/3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-11-20 01:07:23.153882 - Posterior probability computed for edge n°100/120</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-11-20 01:07:27.23796 - Posterior probabilities computed for State = kiss - n°2/3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-11-20 01:07:40.361743 - Posterior probability computed for edge n°100/120</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-11-20 01:07:44.276881 - Posterior probabilities computed for State = suction - n°3/3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:12:41.210735 - Posterior probability computed for edge n°100/120</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:12:46.648502 - Posterior probabilities computed for State = bite - n°1/3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:13:03.363021 - Posterior probability computed for edge n°100/120</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:13:08.717406 - Posterior probabilities computed for State = kiss - n°2/3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:13:25.511692 - Posterior probability computed for edge n°100/120</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:13:31.22194 - Posterior probabilities computed for State = suction - n°3/3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-11-20 01:07:44.277083 - Plot a unique densityMap with for all states overlaid.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:13:31.22215 - Plot a unique densityMap with for all states overlaid.</span>
 <span class="r-plt img"><img src="prepare_trait_data-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Load directly output</span></span></span>

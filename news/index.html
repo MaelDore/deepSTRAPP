@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">deepSTRAPP</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -72,8 +72,21 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.1.1.9000" id="deepstrapp-1119000-development-version-available-on-github">deepSTRAPP 1.1.1.9000 (development version available on GitHub)<a class="anchor" aria-label="anchor" href="#deepstrapp-1119000-development-version-available-on-github"></a></h2>
-<ul><li>Include all deepSTRAPP datasets that are to heavy to be included in the CRAN release.</li>
+<h2 class="pkg-version" data-toc-text="1.1.2.9000" id="deepstrapp-1129000-development-version-available-on-github">deepSTRAPP 1.1.2.9000 (development version available on GitHub)<a class="anchor" aria-label="anchor" href="#deepstrapp-1129000-development-version-available-on-github"></a></h2>
+<ul><li>Include all deepSTRAPP datasets that are too heavy to be included in the CRAN release.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.2" id="deepstrapp-112">deepSTRAPP 1.1.2<a class="anchor" aria-label="anchor" href="#deepstrapp-112"></a></h2>
+<ul><li><p><code><a href="../reference/prepare_trait_data.html">prepare_trait_data()</a></code> now accepts biogeographic <code>tip_data</code> in which an area is only found within multi-area ranges (e.g., area <code>"C"</code> only in range <code>"BC"</code>).</p></li>
+<li><p><code><a href="../reference/prepare_trait_data.html">prepare_trait_data()</a></code> no longer fails when building density maps for a state or a range that is absent from the first stochastic map but present in other maps (e.g., a rarely visited range such as <code>"C"</code> or <code>"AC"</code>).</p></li>
+<li><p><code><a href="../reference/convert_BSM_to_simmap.html">convert_BSM_to_simmap()</a></code> and <code><a href="../reference/convert_BSM_to_simmap.html">convert_BSMs_to_simmaps()</a></code> can handle BSM outputs using model fits based on a manually provided reduced list of states.</p></li>
+<li>
+<p><strong>Biogeographic data: node numbering</strong>. BioGeoBEARS reads the phylogeny from a Newick file, so it numbers the nodes (and orders the edges) as <code><a href="https://rdrr.io/pkg/ape/man/read.tree.html" class="external-link">ape::read.tree()</a></code> does. Phylogenies with the same topology but another numbering of their internal nodes (e.g., with edges not in cladewise order) led to stochastic maps that were inconsistent with the edges of <code>phylo</code>.</p>
+<ul><li>
+<code><a href="../reference/convert_BSM_to_simmap.html">convert_BSM_to_simmap()</a></code> and <code><a href="../reference/convert_BSM_to_simmap.html">convert_BSMs_to_simmaps()</a></code> now convert the BSM outputs on the phylogeny as re-imported by <code><a href="https://rdrr.io/pkg/ape/man/read.tree.html" class="external-link">ape::read.tree()</a></code>, then renumber the nodes and sort the edges of the simmaps to match the <code>phylo</code> provided. Simmaps are therefore compatible with <code>phylo</code>, whatever its node numbering.</li>
+<li>
+<code><a href="../reference/prepare_trait_data.html">prepare_trait_data()</a></code> now renumbers nodes in <code>$simmaps</code>, <code>$densityMaps</code>, <code>$densityMaps_all_ranges</code> and <code>$ace</code> to match the input <code>phylo</code>. <code>$BSM_output</code> and <code>$best_model_fit</code> keep the numbering used by BioGeoBEARS for compatibility with BioGeoBEARS outputs as produced by external analyses.</li>
+</ul></li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.1" id="deepstrapp-111">deepSTRAPP 1.1.1<a class="anchor" aria-label="anchor" href="#deepstrapp-111"></a></h2><p class="text-muted">CRAN release: 2026-10-29</p>
@@ -82,9 +95,7 @@
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.0" id="deepstrapp-110">deepSTRAPP 1.1.0<a class="anchor" aria-label="anchor" href="#deepstrapp-110"></a></h2><p class="text-muted">CRAN release: 2026-09-28</p>
-<ul><li>Handle uncertainty in trait estimates. See the ‘uncertainty_strategy’ argument in run_deepSTRAPP_*() functions.</li>
-<li>Add functions to load results from external BAMM analyses. See the dedicated vignette/tutorial “import_external_analyses”.</li>
-</ul><div class="section level3">
+<div class="section level3">
 <h3 id="accounting-for-uncertainty-in-ancestral-trait-estimates-1-1-0">Accounting for uncertainty in ancestral trait estimates<a class="anchor" aria-label="anchor" href="#accounting-for-uncertainty-in-ancestral-trait-estimates-1-1-0"></a></h3>
 <ul><li>STRAPP tests can now be run across a posterior sample of trait histories rather than a single reconstruction. The <code>uncertainty_strategy</code> argument of <code><a href="../reference/run_deepSTRAPP_for_focal_time.html">run_deepSTRAPP_for_focal_time()</a></code>, <code><a href="../reference/run_deepSTRAPP_over_time.html">run_deepSTRAPP_over_time()</a></code> and <code><a href="../reference/compute_STRAPP_test_for_focal_time.html">compute_STRAPP_test_for_focal_time()</a></code> selects how trait and rate uncertainty are combined: <code>"rates_only"</code> (BAMM posterior samples with a single trait reconstruction), <code>"paired"</code> (each stochastic map paired with one BAMM sample), or <code>"full"</code> (all stochastic maps crossed with all BAMM samples).</li>
 <li>Stochastic maps can be supplied directly through the new <code>contMaps</code> and <code>simmaps</code> arguments, or simulated from posterior probabilities with <code>nb_simulations</code>.</li>

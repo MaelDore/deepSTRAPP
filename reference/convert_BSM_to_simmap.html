@@ -33,7 +33,7 @@ BioGeoBEARS::BSMs_to_phytools_SMs()
 
     <a class="navbar-brand me-2" href="../index.html">deepSTRAPP</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -126,7 +126,9 @@ mapping of range evolution along branches across simulations.</p><ul><li><p><cod
 
 <dt id="arg-phylo">phylo<a class="anchor" aria-label="anchor" href="#arg-phylo"></a></dt>
 <dd><p>Time-calibrated phylogeny used in the BioGeoBEARS analyses to produce the historical biogeographic inference
-and run the Biogeographic Stochastic Mapping. Object of class <code>"phylo"</code> as defined in <code>{ape}</code>.</p></dd>
+and run the Biogeographic Stochastic Mapping. Object of class <code>"phylo"</code> as defined in <code>{ape}</code>.
+The numbering of its internal nodes does not need to match the one used by BioGeoBEARS:
+the <code>simmap</code> objects returned follow the node numbering and the order of the edges of <code>phylo</code> (see Details).</p></dd>
 
 
 <dt id="arg-bsm-output">BSM_output<a class="anchor" aria-label="anchor" href="#arg-bsm-output"></a></dt>
@@ -165,8 +167,22 @@ from all biogeographic simulations in a unique list of classes <code>c("multiSim
 <li><p>Requires directly the output of <code>BioGeoBEARS::runBSM()</code> instead of separated cladogenetic and anagenetic event tables.</p></li>
 <li><p>Resolve paths to local tree and tip range files.</p></li>
 <li><p>Restore the S4 class 'BioGeoBEARS_model' if needed.</p></li>
+<li><p>Ensure that the node numbering of <code>phylo</code> does not affect the output (see below).</p></li>
 <li><p>Update the documentation.</p></li>
 </ul></div>
+    <div class="section level2">
+    <h2 id="notes-on-the-node-numbering">Notes on the node numbering<a class="anchor" aria-label="anchor" href="#notes-on-the-node-numbering"></a></h2>
+    <p>BioGeoBEARS reads phylogenies from Newick files. It numbers the nodes (and orders the edges) as <code><a href="https://rdrr.io/pkg/ape/man/read.tree.html" class="external-link">ape::read.tree()</a></code> does,
+i.e., with tips in order of appearance and internal nodes in depth-first order, with edges in "cladewise" order.
+The tables of events in <code>BSM_output</code>, and the ancestral range estimates in <code>model_fit</code>, refer to this numbering
+to ensure those outputs are compatible with what a BioGeoBEARS run performed outside of deepSTRAPP woudl produce.</p>
+<p>A <code>phylo</code> object that has the same topology but another numbering of its internal nodes
+(e.g., a tree whose edges are not in cladewise order) would not match them,
+and the stochastic maps would be inconsistent with the edges of <code>phylo</code>.</p>
+<p>To avoid this, the functions renumber the nodes and sort the edges of the resulting <code>simmap</code> objects to match <code>phylo</code>.
+Therefore, the <code>simmap</code> objects can be used directly with <code>phylo</code>, whatever the node numbering of <code>phylo</code>.
+Conversely, <code>BSM_output</code> and <code>model_fit</code> always keep the node numbering used by BioGeoBEARS and may not match with <code>phylo</code>.</p>
+    </div>
     <div class="section level2">
     <h2 id="notes-on-biogeobears">Notes on BioGeoBEARS<a class="anchor" aria-label="anchor" href="#notes-on-biogeobears"></a></h2>
     <p>The R package <code>BioGeoBEARS</code> is needed for this function to work with biogeographic data.
@@ -243,7 +259,20 @@ version 1.1.1, published on GitHub on November 6, 2018. <a href="https://doi.org
 <span class="r-in"><span> <span class="co"># Explore output</span></span></span>
 <span class="r-in"><span> <span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">all_simmaps</span>, max.level <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span> <span class="co"># Plot simmap n°1</span></span></span>
-<span class="r-in"><span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">all_simmaps</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span> </span></span>
+<span class="r-in"><span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">all_simmaps</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span> <span class="co">## The node numbering of 'phylo' does not need to match the one used by BioGeoBEARS</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span> <span class="co"># Use the same topology, but other node numbering and other order of the edges</span></span></span>
+<span class="r-in"><span> <span class="va">eel_tree_postorder</span> <span class="op">&lt;-</span> <span class="fu">ape</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ape/man/reorder.phylo.html" class="external-link">reorder.phylo</a></span><span class="op">(</span><span class="va">eel.tree</span>, order <span class="op">=</span> <span class="st">"postorder"</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span> <span class="co"># Convert BioGeoBEARS outputs into simmaps</span></span></span>
+<span class="r-in"><span> <span class="va">all_simmaps_postorder</span> <span class="op">&lt;-</span> <span class="fu">convert_BSMs_to_simmaps</span><span class="op">(</span>model_fit <span class="op">=</span> <span class="va">eel_biogeo_data</span><span class="op">$</span><span class="va">best_model_fit</span>,</span></span>
+<span class="r-in"><span>                                                  phylo <span class="op">=</span> <span class="va">eel_tree_postorder</span>,</span></span>
+<span class="r-in"><span>                                                  BSM_output <span class="op">=</span> <span class="va">eel_biogeo_data</span><span class="op">$</span><span class="va">BSM_output</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span> <span class="co"># The simmaps follow the new node numbering and the edge order of the phylogeny provided</span></span></span>
+<span class="r-in"><span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">all_simmaps_postorder</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">edge</span>, <span class="va">eel_tree_postorder</span><span class="op">$</span><span class="va">edge</span><span class="op">)</span> </span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

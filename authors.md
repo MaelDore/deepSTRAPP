@@ -24,7 +24,7 @@ Source:
 
 Doré M, Blaimer BB (2026). “deepSTRAPP: An R package to assess trait-and
 range-dependent diversification dynamics over time.” *Methods in Ecology
-and Evolution*, **00**, 1-8.
+and Evolution*, **18**(1), e70451.
 [doi:10.1111/2041-210x.70451](https://doi.org/10.1111/2041-210x.70451).
 
     @Article{,
@@ -32,7 +32,8 @@ and Evolution*, **00**, 1-8.
       author = {Maël Doré and Bonnie B. Blaimer},
       journal = {Methods in Ecology and Evolution},
       year = {2026},
-      volume = {00},
-      pages = {1-8},
-      doi = {https://doi.org/10.1111/2041-210x.70451},
+      volume = {18},
+      number = {1},
+      pages = {e70451},
+      doi = {10.1111/2041-210x.70451},
     }

@@ -69,6 +69,10 @@ prepare_trait_data(
   binary presence/absence in each area (coded as unique CAPITAL letter).
   In this case, columns are unique areas, rows are taxa, and values are
   integer (0/1) signaling absence or presence of the taxa in the area.
+  The unique areas used for modeling are all the areas found in the
+  ranges, which means that an area can be found only within multi-area
+  ranges (Ex: tips in 'BC', but no tips in 'C', yet the area C will be
+  accounted for).
 
 - trait_data_type:
 
@@ -317,7 +321,11 @@ If `return_BSM = TRUE`, (Only for biogeographic data)
   (`$RES_ana_events_tables`) events recording across the N simulations
   of biogeographic histories performed during Biogeographic Stochastic
   Mapping (BSM). Each element of the list is a data.frame recording
-  events occurring during one simulation.
+  events occurring during one simulation. Node numbers follow the
+  numbering used by BioGeoBEARS (as
+  [`ape::read.tree()`](https://rdrr.io/pkg/ape/man/read.tree.html)),
+  which may differ from the numbering of `phylo` (see Notes on the node
+  numbering).
 
 If `return_simmaps = TRUE`, (Only for categorical and biogeographic
 data)
@@ -328,12 +336,17 @@ data)
   (i.e., transitions in character states/geographic ranges) mapped along
   branches. This is needed to be able to track which simulated history
   provided which trait data in downstream analyses, although it may
-  create voluminous objects.
+  create voluminous objects. The simmaps follow the node numbering and
+  the order of the edges of `phylo`.
 
 If `return_best_model_fit = TRUE`,
 
 - `$best_model_fit` List that provides the output of the best fitting
-  model.
+  model. For biogeographic data, the node numbers (e.g., rows of the
+  ancestral range estimates) follow the numbering used by BioGeoBEARS
+  (as [`ape::read.tree()`](https://rdrr.io/pkg/ape/man/read.tree.html)),
+  which may differ from the numbering of `phylo` (see Notes on the node
+  numbering).
 
 If `model_selection_df = TRUE`,
 
@@ -456,6 +469,27 @@ The R package `BioGeoBEARS` is needed for this function to work with
 biogeographic data. Please install it manually from:
 <https://github.com/nmatzke/BioGeoBEARS>.
 
+## Notes on the node numbering for biogeographic data
+
+BioGeoBEARS reads phylogenies from Newick files, so it numbers the nodes
+(and orders the edges) as
+[`ape::read.tree()`](https://rdrr.io/pkg/ape/man/read.tree.html) does.
+If `phylo` has the same topology but another numbering of its internal
+nodes (e.g., a tree whose edges are not in cladewise order), the models
+and stochastic maps are computed on the re-imported phylogeny (following
+BioGeoBEARS usage), but the results are renumbered to match `phylo`.
+Therefore, `$simmaps`, `$densityMaps`, `$densityMaps_all_ranges` and
+`$ace` always follow the node numbering (and the order of the edges) of
+`phylo`, whatever its numbering. However, `$BSM_output` and
+`$best_model_fit` are returned as produced by BioGeoBEARS, with its own
+node numbering. Those outputs can be used with
+[`convert_BSMs_to_simmaps()`](https://maeldore.github.io/deepSTRAPP/reference/convert_BSM_to_simmap.md),
+which handles the numbering and ensure proper matching with `phylo`, but
+their node numbers (e.g., in the tables of events, or in the rows of the
+ancestral range estimates of the model fit) should not be matched
+directly with the nodes of `phylo` unless `phylo` has the same numbering
+as `ape::read.tree(text = ape::write.tree(phylo))`.
+
 ## References
 
 For macroevolutionary models in geiger: Pennell, M. W., Eastman, J. M.,
@@ -530,7 +564,7 @@ mapped_cont_traits <- prepare_trait_data(
    verbose = TRUE)
 #> Warning: Entries in 'tip_data' were reordered to match 'phylo$tip.label.
 #> 
-#> 2026-11-20 01:05:55.590103 - Fit 4 evolutionary model(s): BM, OU, lambda, kappa.
+#> 2026-12-17 11:11:02.428178 - Fit 4 evolutionary model(s): BM, OU, lambda, kappa.
 #> 
 #> GEIGER-fitted comparative model of continuous data
 #>  fitted ‘BM’ model parameters:
@@ -570,8 +604,8 @@ mapped_cont_traits <- prepare_trait_data(
 #> Convergence diagnostics:
 #>  optimization iterations = 200
 #>  failed iterations = 0
-#>  number of iterations with same best fit = 10
-#>  frequency of best fit = 0.050
+#>  number of iterations with same best fit = 15
+#>  frequency of best fit = 0.075
 #> 
 #>  object summary:
 #>  'lik' -- likelihood function
@@ -594,8 +628,8 @@ mapped_cont_traits <- prepare_trait_data(
 #> Convergence diagnostics:
 #>  optimization iterations = 200
 #>  failed iterations = 0
-#>  number of iterations with same best fit = 49
-#>  frequency of best fit = 0.245
+#>  number of iterations with same best fit = 52
+#>  frequency of best fit = 0.260
 #> 
 #>  object summary:
 #>  'lik' -- likelihood function
@@ -605,9 +639,9 @@ mapped_cont_traits <- prepare_trait_data(
 #> 
 #> GEIGER-fitted comparative model of continuous data
 #>  fitted ‘kappa’ model parameters:
-#>  kappa = 0.020831
-#>  sigsq = 1067.985915
-#>  z0 = 79.660028
+#>  kappa = 0.020835
+#>  sigsq = 1067.973334
+#>  z0 = 79.660043
 #> 
 #>  model summary:
 #>  log-likelihood = -329.098433
@@ -618,8 +652,8 @@ mapped_cont_traits <- prepare_trait_data(
 #> Convergence diagnostics:
 #>  optimization iterations = 200
 #>  failed iterations = 0
-#>  number of iterations with same best fit = 34
-#>  frequency of best fit = 0.170
+#>  number of iterations with same best fit = 21
+#>  frequency of best fit = 0.105
 #> 
 #>  object summary:
 #>  'lik' -- likelihood function
@@ -627,7 +661,7 @@ mapped_cont_traits <- prepare_trait_data(
 #>  'res' -- optimization iteration summary
 #>  'opt' -- maximum likelihood parameter estimates
 #> 
-#> 2026-11-20 01:05:59.217403 - Compare model fits.
+#> 2026-12-17 11:11:07.041608 - Compare model fits.
 #> 
 #>         model      logL k      AIC     AICc delta_AICc Akaike_weights rank
 #> BM         BM -338.9352 2 681.8704 682.0773 17.7682886            0.0    4
@@ -635,9 +669,9 @@ mapped_cont_traits <- prepare_trait_data(
 #> lambda lambda -328.9440 3 663.8880 664.3090  0.0000000           38.6    1
 #> kappa   kappa -329.0984 3 664.1969 664.6179  0.3088913           33.1    2
 #> 
-#> 2026-11-20 01:05:59.218745 - Infer Ancestral Character Estimates from the best fitting model: lambda.
+#> 2026-12-17 11:11:07.044018 - Infer Ancestral Character Estimates from the best fitting model: lambda.
 #> 
-#> 2026-11-20 01:05:59.251581 - Create contMap of ML estimates by interpolating values along branches.
+#> 2026-12-17 11:11:07.099735 - Create contMap of ML estimates by interpolating values along branches.
 #> 
 
 ## Explore output
@@ -738,7 +772,7 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
     return_model_selection_df = TRUE) 
 #> Warning: Entries in 'tip_data' were reordered to match 'phylo$tip.label.
 #> 
-#> 2026-11-20 01:06:00.63887 - Fit 5 evolutionary model(s): ER, SYM, ARD, meristic, matrix.
+#> 2026-12-17 11:11:09.080204 - Fit 5 evolutionary model(s): ER, SYM, ARD, meristic, matrix.
 #> 
 #> ------ ARD model ------ 
 #> 
@@ -758,8 +792,8 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
 #> Convergence diagnostics:
 #>  optimization iterations = 100
 #>  failed iterations = 0
-#>  number of iterations with same best fit = 5
-#>  frequency of best fit = 0.050
+#>  number of iterations with same best fit = 2
+#>  frequency of best fit = 0.020
 #> 
 #>  object summary:
 #>  'lik' -- likelihood function
@@ -812,8 +846,8 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
 #> Convergence diagnostics:
 #>  optimization iterations = 100
 #>  failed iterations = 0
-#>  number of iterations with same best fit = 34
-#>  frequency of best fit = 0.340
+#>  number of iterations with same best fit = 24
+#>  frequency of best fit = 0.240
 #> 
 #>  object summary:
 #>  'lik' -- likelihood function
@@ -826,9 +860,9 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
 #> GEIGER-fitted comparative model of discrete data
 #>  fitted Q matrix:
 #>                    bite        kiss     suction
-#>     bite    -0.05519366  0.05519366  0.00000000
-#>     kiss     0.05519366 -0.09295038  0.03775672
-#>     suction  0.00000000  0.03775672 -0.03775672
+#>     bite    -0.05519363  0.05519363  0.00000000
+#>     kiss     0.05519363 -0.09295036  0.03775673
+#>     suction  0.00000000  0.03775673 -0.03775673
 #> 
 #>  model summary:
 #>  log-likelihood = -63.667544
@@ -839,8 +873,8 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
 #> Convergence diagnostics:
 #>  optimization iterations = 100
 #>  failed iterations = 0
-#>  number of iterations with same best fit = 73
-#>  frequency of best fit = 0.730
+#>  number of iterations with same best fit = 81
+#>  frequency of best fit = 0.810
 #> 
 #>  object summary:
 #>  'lik' -- likelihood function
@@ -852,10 +886,10 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
 #> 
 #> GEIGER-fitted comparative model of discrete data
 #>  fitted Q matrix:
-#>                   bite        kiss     suction
-#>     bite    0.00000000  0.00000000  0.00000000
-#>     kiss    0.02464787 -0.06273438  0.03808651
-#>     suction 0.00000000  0.03808651 -0.03808651
+#>                   bite        kiss    suction
+#>     bite    0.00000000  0.00000000  0.0000000
+#>     kiss    0.02464787 -0.06273437  0.0380865
+#>     suction 0.00000000  0.03808650 -0.0380865
 #> 
 #>  model summary:
 #>  log-likelihood = -65.718012
@@ -866,8 +900,8 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
 #> Convergence diagnostics:
 #>  optimization iterations = 100
 #>  failed iterations = 0
-#>  number of iterations with same best fit = 40
-#>  frequency of best fit = 0.400
+#>  number of iterations with same best fit = 45
+#>  frequency of best fit = 0.450
 #> 
 #>  object summary:
 #>  'lik' -- likelihood function
@@ -875,7 +909,7 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
 #>  'res' -- optimization iteration summary
 #>  'opt' -- maximum likelihood parameter estimates
 #> 
-#> 2026-11-20 01:06:25.601306 - Compare model fits.
+#> 2026-12-17 11:11:45.971603 - Compare model fits.
 #> 
 #>             model      logL k      AIC     AICc delta_AICc Akaike_weights rank
 #> ER             ER -63.78440 1 129.5688 129.6366   0.000000           62.3    1
@@ -883,7 +917,7 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
 #> ARD           ARD -62.75870 6 137.5174 139.0729   9.436348            0.6    5
 #> meristic meristic -63.66754 2 131.3351 131.5420   1.905384           24.0    2
 #> matrix     matrix -65.71801 2 135.4360 135.6429   6.006319            3.1    4
-#> 2026-11-20 01:06:25.603724 - Run simulations for stochastic mapping.
+#> 2026-12-17 11:11:45.972964 - Run simulations for stochastic mapping.
 #> 
 #> make.simmap is sampling character histories conditioned on
 #> the transition matrix
@@ -899,17 +933,17 @@ eel_cat_3lvl_data <- prepare_trait_data(tip_data = eel_data, phylo = eel.tree,
 #>      bite      kiss   suction 
 #> 0.3333333 0.3333333 0.3333333 
 #> Done.
-#> 2026-11-20 01:06:53.461307 - Extract ACE as posterior sampling from stochastic mapping.
-#> 2026-11-20 01:06:54.764858 - Create densityMaps by summarizing simulations of evolutionary history (simmaps).
+#> 2026-12-17 11:12:23.316447 - Extract ACE as posterior sampling from stochastic mapping.
+#> 2026-12-17 11:12:24.832342 - Create densityMaps by summarizing simulations of evolutionary history (simmaps).
 #> 
-#> 2026-11-20 01:07:07.202716 - Posterior probability computed for edge n°100/120
-#> 2026-11-20 01:07:11.075046 - Posterior probabilities computed for State = bite - n°1/3
-#> 2026-11-20 01:07:23.153882 - Posterior probability computed for edge n°100/120
-#> 2026-11-20 01:07:27.23796 - Posterior probabilities computed for State = kiss - n°2/3
-#> 2026-11-20 01:07:40.361743 - Posterior probability computed for edge n°100/120
-#> 2026-11-20 01:07:44.276881 - Posterior probabilities computed for State = suction - n°3/3
+#> 2026-12-17 11:12:41.210735 - Posterior probability computed for edge n°100/120
+#> 2026-12-17 11:12:46.648502 - Posterior probabilities computed for State = bite - n°1/3
+#> 2026-12-17 11:13:03.363021 - Posterior probability computed for edge n°100/120
+#> 2026-12-17 11:13:08.717406 - Posterior probabilities computed for State = kiss - n°2/3
+#> 2026-12-17 11:13:25.511692 - Posterior probability computed for edge n°100/120
+#> 2026-12-17 11:13:31.22194 - Posterior probabilities computed for State = suction - n°3/3
 #> 
-#> 2026-11-20 01:07:44.277083 - Plot a unique densityMap with for all states overlaid.
+#> 2026-12-17 11:13:31.22215 - Plot a unique densityMap with for all states overlaid.
 
 
 # Load directly output

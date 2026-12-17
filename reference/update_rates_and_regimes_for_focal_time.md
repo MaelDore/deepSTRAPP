@@ -338,16 +338,16 @@ whale_BAMM_object_5My <- update_rates_and_regimes_for_focal_time(
    update_all_elements = TRUE,
    keep_tip_labels = TRUE,
    verbose = TRUE)
-#> 2026-11-20 01:07:56.363007 - Tip regimes/rates updated for BAMM posterior sample n°100/1000
-#> 2026-11-20 01:07:56.407183 - Tip regimes/rates updated for BAMM posterior sample n°200/1000
-#> 2026-11-20 01:07:56.42393 - Tip regimes/rates updated for BAMM posterior sample n°300/1000
-#> 2026-11-20 01:07:56.439755 - Tip regimes/rates updated for BAMM posterior sample n°400/1000
-#> 2026-11-20 01:07:56.455292 - Tip regimes/rates updated for BAMM posterior sample n°500/1000
-#> 2026-11-20 01:07:56.522679 - Tip regimes/rates updated for BAMM posterior sample n°600/1000
-#> 2026-11-20 01:07:56.543192 - Tip regimes/rates updated for BAMM posterior sample n°700/1000
-#> 2026-11-20 01:07:56.555974 - Tip regimes/rates updated for BAMM posterior sample n°800/1000
-#> 2026-11-20 01:07:56.568351 - Tip regimes/rates updated for BAMM posterior sample n°900/1000
-#> 2026-11-20 01:07:56.581561 - Tip regimes/rates updated for BAMM posterior sample n°1000/1000
+#> 2026-12-17 11:13:45.92597 - Tip regimes/rates updated for BAMM posterior sample n°100/1000
+#> 2026-12-17 11:13:45.952536 - Tip regimes/rates updated for BAMM posterior sample n°200/1000
+#> 2026-12-17 11:13:45.977937 - Tip regimes/rates updated for BAMM posterior sample n°300/1000
+#> 2026-12-17 11:13:46.003262 - Tip regimes/rates updated for BAMM posterior sample n°400/1000
+#> 2026-12-17 11:13:46.027804 - Tip regimes/rates updated for BAMM posterior sample n°500/1000
+#> 2026-12-17 11:13:46.09574 - Tip regimes/rates updated for BAMM posterior sample n°600/1000
+#> 2026-12-17 11:13:46.120492 - Tip regimes/rates updated for BAMM posterior sample n°700/1000
+#> 2026-12-17 11:13:46.144021 - Tip regimes/rates updated for BAMM posterior sample n°800/1000
+#> 2026-12-17 11:13:46.164328 - Tip regimes/rates updated for BAMM posterior sample n°900/1000
+#> 2026-12-17 11:13:46.182501 - Tip regimes/rates updated for BAMM posterior sample n°1000/1000
 
 # Add "phylo" class to be compatible with phytools::nodeHeights()
 class(whale_BAMM_object) <- unique(c(class(whale_BAMM_object), "phylo"))

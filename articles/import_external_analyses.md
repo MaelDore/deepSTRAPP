@@ -366,12 +366,12 @@ plot(whale_densityMaps[[3]])
 
 ![](import_external_analyses_files/figure-html/import_cat_eval-1.png)
 
-    #> 2026-11-20 01:09:03.953326 - Posterior probability computed for edge n°100/152
-    #> 2026-11-20 01:09:04.346304 - Posterior probabilities computed for State = large - n°1/3
-    #> 2026-11-20 01:09:05.603593 - Posterior probability computed for edge n°100/152
-    #> 2026-11-20 01:09:06.007326 - Posterior probabilities computed for State = medium - n°2/3
-    #> 2026-11-20 01:09:07.168468 - Posterior probability computed for edge n°100/152
-    #> 2026-11-20 01:09:07.550765 - Posterior probabilities computed for State = small - n°3/3
+    #> 2026-12-17 11:15:13.635511 - Posterior probability computed for edge n°100/152
+    #> 2026-12-17 11:15:14.16954 - Posterior probabilities computed for State = large - n°1/3
+    #> 2026-12-17 11:15:15.820673 - Posterior probability computed for edge n°100/152
+    #> 2026-12-17 11:15:16.368665 - Posterior probabilities computed for State = medium - n°2/3
+    #> 2026-12-17 11:15:18.277953 - Posterior probability computed for edge n°100/152
+    #> 2026-12-17 11:15:18.791142 - Posterior probabilities computed for State = small - n°3/3
 
 ![](import_external_analyses_files/figure-html/import_cat_eval-2.png)
 
@@ -571,6 +571,20 @@ eel_simmaps <- convert_BSMs_to_simmaps(model_fit = DEC_J_fit,
                                        phylo = eel.tree,
                                        BSM_output = BSM_output)
 
+## Note on node numbering:
+# BioGeoBEARS reads the phylogeny from a Newick file, so it numbers the nodes as ape::read.tree() does.
+# The tables of events in 'BSM_output' and the ancestral range estimates in 'DEC_J_fit' follow this numbering.
+
+# If your 'phylo' object has the same topology but a different numbering of its internal nodes
+# (e.g., a tree with edges not in cladewise order),
+# convert_BSMs_to_simmaps() converts the events on the phylogeny and then
+# renumbers the nodes and sorts the edges of the simmaps to match your 'phylo' object.
+
+# Therefore, the `simmap` objects are compatible with `phylo`, whatever the node numbering of `phylo`
+# However, 'BSM_output' and 'DEC_J_fit' keep the node numbering of BioGeoBEARS.
+# Do not match their node numbers directly with the nodes of 'phylo' unless:
+# identical(ape::read.tree(text = ape::write.tree(phylo))$edge, phylo$edge)
+
 ## Plot the resulting simmaps
 
 # Set colors per ranges
@@ -586,7 +600,7 @@ title(main = "\nSimulation n°10")
 par(mfrow = c(1,1))
 
 ## The `simmaps` object (`eel_simmaps`) is the main input for testing differences
-# in evolutionary rates between states over time with deepSTRAPP.
+## in evolutionary rates between states over time with deepSTRAPP.
 # Importantly, `simmaps` retain the identity of each simulated history,
 # allowing deepSTRAPP to keep track of which simulation generated each set of trait values (i.e., states).
 

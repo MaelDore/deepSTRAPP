@@ -1,9 +1,49 @@
 # Changelog
 
-## deepSTRAPP 1.1.1.9000 (development version available on GitHub)
+## deepSTRAPP 1.1.2.9000 (development version available on GitHub)
 
-- Include all deepSTRAPP datasets that are to heavy to be included in
+- Include all deepSTRAPP datasets that are too heavy to be included in
   the CRAN release.
+
+## deepSTRAPP 1.1.2
+
+- [`prepare_trait_data()`](https://maeldore.github.io/deepSTRAPP/reference/prepare_trait_data.md)
+  now accepts biogeographic `tip_data` in which an area is only found
+  within multi-area ranges (e.g., area `"C"` only in range `"BC"`).
+
+- [`prepare_trait_data()`](https://maeldore.github.io/deepSTRAPP/reference/prepare_trait_data.md)
+  no longer fails when building density maps for a state or a range that
+  is absent from the first stochastic map but present in other maps
+  (e.g., a rarely visited range such as `"C"` or `"AC"`).
+
+- [`convert_BSM_to_simmap()`](https://maeldore.github.io/deepSTRAPP/reference/convert_BSM_to_simmap.md)
+  and
+  [`convert_BSMs_to_simmaps()`](https://maeldore.github.io/deepSTRAPP/reference/convert_BSM_to_simmap.md)
+  can handle BSM outputs using model fits based on a manually provided
+  reduced list of states.
+
+- **Biogeographic data: node numbering**. BioGeoBEARS reads the
+  phylogeny from a Newick file, so it numbers the nodes (and orders the
+  edges) as
+  [`ape::read.tree()`](https://rdrr.io/pkg/ape/man/read.tree.html) does.
+  Phylogenies with the same topology but another numbering of their
+  internal nodes (e.g., with edges not in cladewise order) led to
+  stochastic maps that were inconsistent with the edges of `phylo`.
+
+  - [`convert_BSM_to_simmap()`](https://maeldore.github.io/deepSTRAPP/reference/convert_BSM_to_simmap.md)
+    and
+    [`convert_BSMs_to_simmaps()`](https://maeldore.github.io/deepSTRAPP/reference/convert_BSM_to_simmap.md)
+    now convert the BSM outputs on the phylogeny as re-imported by
+    [`ape::read.tree()`](https://rdrr.io/pkg/ape/man/read.tree.html),
+    then renumber the nodes and sort the edges of the simmaps to match
+    the `phylo` provided. Simmaps are therefore compatible with `phylo`,
+    whatever its node numbering.
+  - [`prepare_trait_data()`](https://maeldore.github.io/deepSTRAPP/reference/prepare_trait_data.md)
+    now renumbers nodes in `$simmaps`, `$densityMaps`,
+    `$densityMaps_all_ranges` and `$ace` to match the input `phylo`.
+    `$BSM_output` and `$best_model_fit` keep the numbering used by
+    BioGeoBEARS for compatibility with BioGeoBEARS outputs as produced
+    by external analyses.
 
 ## deepSTRAPP 1.1.1
 
@@ -18,11 +58,6 @@ CRAN release: 2026-10-29
 ## deepSTRAPP 1.1.0
 
 CRAN release: 2026-09-28
-
-- Handle uncertainty in trait estimates. See the ‘uncertainty_strategy’
-  argument in run_deepSTRAPP\_\*() functions.
-- Add functions to load results from external BAMM analyses. See the
-  dedicated vignette/tutorial “import_external_analyses”.
 
 ### Accounting for uncertainty in ancestral trait estimates
 
