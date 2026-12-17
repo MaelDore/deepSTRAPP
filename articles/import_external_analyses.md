@@ -366,12 +366,12 @@ plot(whale_densityMaps[[3]])
 
 ![](import_external_analyses_files/figure-html/import_cat_eval-1.png)
 
-    #> 2026-12-17 11:15:13.635511 - Posterior probability computed for edge n°100/152
-    #> 2026-12-17 11:15:14.16954 - Posterior probabilities computed for State = large - n°1/3
-    #> 2026-12-17 11:15:15.820673 - Posterior probability computed for edge n°100/152
-    #> 2026-12-17 11:15:16.368665 - Posterior probabilities computed for State = medium - n°2/3
-    #> 2026-12-17 11:15:18.277953 - Posterior probability computed for edge n°100/152
-    #> 2026-12-17 11:15:18.791142 - Posterior probabilities computed for State = small - n°3/3
+    #> 2026-12-17 12:04:22.886614 - Posterior probability computed for edge n°100/152
+    #> 2026-12-17 12:04:23.356483 - Posterior probabilities computed for State = large - n°1/3
+    #> 2026-12-17 12:04:24.85226 - Posterior probability computed for edge n°100/152
+    #> 2026-12-17 12:04:25.348039 - Posterior probabilities computed for State = medium - n°2/3
+    #> 2026-12-17 12:04:26.952465 - Posterior probability computed for edge n°100/152
+    #> 2026-12-17 12:04:27.404178 - Posterior probabilities computed for State = small - n°3/3
 
 ![](import_external_analyses_files/figure-html/import_cat_eval-2.png)
 

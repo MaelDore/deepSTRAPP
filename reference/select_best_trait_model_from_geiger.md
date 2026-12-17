@@ -71,9 +71,6 @@ eel_data <- stats::setNames(eel.data$Max_TL_cm,
 BM_fit <- geiger::fitContinuous(phy = eel.tree, dat = eel_data, model = "BM")
 # Fit EB model
 EB_fit <- geiger::fitContinuous(phy = eel.tree, dat = eel_data, model = "EB")
-#> Warning: 
-#> Parameter estimates appear at bounds:
-#>  a
 # Fit OU model
 OU_fit <- geiger::fitContinuous(phy = eel.tree, dat = eel_data, model = "OU")
 
@@ -103,7 +100,7 @@ str(model_comparison_output, max.level = 2)
 #>   .. ..- attr(*, "class")= chr [1:2] "bm" "function"
 #>   .. ..- attr(*, "model")= chr "OU"
 #>   ..$ bnd:'data.frame':  2 obs. of  2 variables:
-#>   ..$ res: num [1:100, 1:4] 4.34e-02 1.52e-71 2.43e-86 1.17e-216 1.51e-172 ...
+#>   ..$ res: num [1:100, 1:4] 4.77e-81 7.12e-218 3.06e-188 2.84e-09 4.34e-02 ...
 #>   .. ..- attr(*, "dimnames")=List of 2
 #>   ..$ opt:List of 8
 #>   ..- attr(*, "class")= chr [1:2] "gfit" "list"
@@ -132,8 +129,8 @@ print(model_comparison_output$best_model_fit)
 #> Convergence diagnostics:
 #>  optimization iterations = 100
 #>  failed iterations = 0
-#>  number of iterations with same best fit = 7
-#>  frequency of best fit = 0.070
+#>  number of iterations with same best fit = 6
+#>  frequency of best fit = 0.060
 #> 
 #>  object summary:
 #>  'lik' -- likelihood function

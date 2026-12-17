@@ -143,7 +143,7 @@ mammals_cat_data <- prepare_trait_data(tip_data = mammals_data, phylo = mammals_
                                        nb_simulations = 100,
                                        plot_map = FALSE)
 #> 
-#> 2026-12-17 11:06:32.954669 - Fit 1 evolutionary model(s): ER.
+#> 2026-12-17 11:55:55.037373 - Fit 1 evolutionary model(s): ER.
 #> 
 #> ------ ER model ------ 
 #> 
@@ -172,11 +172,11 @@ mammals_cat_data <- prepare_trait_data(tip_data = mammals_data, phylo = mammals_
 #>  'res' -- optimization iteration summary
 #>  'opt' -- maximum likelihood parameter estimates
 #> 
-#> 2026-12-17 11:06:34.489342 - Compare model fits.
+#> 2026-12-17 11:55:59.241622 - Compare model fits.
 #> 
 #>    model     logL k      AIC     AICc delta_AICc Akaike_weights rank
 #> ER    ER -152.749 1 307.4981 307.5172          0            100    1
-#> 2026-12-17 11:06:34.490895 - Run simulations for stochastic mapping.
+#> 2026-12-17 11:55:59.243073 - Run simulations for stochastic mapping.
 #> 
 #> make.simmap is sampling character histories conditioned on
 #> the transition matrix
@@ -192,24 +192,24 @@ mammals_cat_data <- prepare_trait_data(tip_data = mammals_data, phylo = mammals_
 #>     large    medium     small 
 #> 0.3333333 0.3333333 0.3333333 
 #> Done.
-#> 2026-12-17 11:06:47.801808 - Extract ACE as posterior sampling from stochastic mapping.
-#> 2026-12-17 11:06:48.247793 - Create densityMaps by summarizing simulations of evolutionary history (simmaps).
+#> 2026-12-17 11:56:11.22402 - Extract ACE as posterior sampling from stochastic mapping.
+#> 2026-12-17 11:56:11.70272 - Create densityMaps by summarizing simulations of evolutionary history (simmaps).
 #> 
-#> 2026-12-17 11:06:49.511728 - Posterior probability computed for edge n°100/420
-#> 2026-12-17 11:06:50.402827 - Posterior probability computed for edge n°200/420
-#> 2026-12-17 11:06:51.445569 - Posterior probability computed for edge n°300/420
-#> 2026-12-17 11:06:52.557338 - Posterior probability computed for edge n°400/420
-#> 2026-12-17 11:06:52.828005 - Posterior probabilities computed for State = large - n°1/3
-#> 2026-12-17 11:06:54.226084 - Posterior probability computed for edge n°100/420
-#> 2026-12-17 11:06:55.18226 - Posterior probability computed for edge n°200/420
-#> 2026-12-17 11:06:56.256008 - Posterior probability computed for edge n°300/420
-#> 2026-12-17 11:06:57.414449 - Posterior probability computed for edge n°400/420
-#> 2026-12-17 11:06:57.759748 - Posterior probabilities computed for State = medium - n°2/3
-#> 2026-12-17 11:06:59.080925 - Posterior probability computed for edge n°100/420
-#> 2026-12-17 11:06:59.973233 - Posterior probability computed for edge n°200/420
-#> 2026-12-17 11:07:01.037 - Posterior probability computed for edge n°300/420
-#> 2026-12-17 11:07:02.161426 - Posterior probability computed for edge n°400/420
-#> 2026-12-17 11:07:02.452217 - Posterior probabilities computed for State = small - n°3/3
+#> 2026-12-17 11:56:12.849051 - Posterior probability computed for edge n°100/420
+#> 2026-12-17 11:56:13.612254 - Posterior probability computed for edge n°200/420
+#> 2026-12-17 11:56:14.530037 - Posterior probability computed for edge n°300/420
+#> 2026-12-17 11:56:15.481831 - Posterior probability computed for edge n°400/420
+#> 2026-12-17 11:56:15.747567 - Posterior probabilities computed for State = large - n°1/3
+#> 2026-12-17 11:56:16.911472 - Posterior probability computed for edge n°100/420
+#> 2026-12-17 11:56:17.675347 - Posterior probability computed for edge n°200/420
+#> 2026-12-17 11:56:18.62785 - Posterior probability computed for edge n°300/420
+#> 2026-12-17 11:56:19.615612 - Posterior probability computed for edge n°400/420
+#> 2026-12-17 11:56:19.902634 - Posterior probabilities computed for State = medium - n°2/3
+#> 2026-12-17 11:56:21.057389 - Posterior probability computed for edge n°100/420
+#> 2026-12-17 11:56:21.826611 - Posterior probability computed for edge n°200/420
+#> 2026-12-17 11:56:22.773756 - Posterior probability computed for edge n°300/420
+#> 2026-12-17 11:56:23.782742 - Posterior probability computed for edge n°400/420
+#> 2026-12-17 11:56:24.066051 - Posterior probabilities computed for State = small - n°3/3
 
 # Set focal time
 focal_time <- 80

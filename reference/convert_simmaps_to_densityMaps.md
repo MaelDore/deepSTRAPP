@@ -158,7 +158,7 @@ Ponerinae_cat_3lvl_data_old_calib <- prepare_trait_data(
     plot_map = FALSE)
 #> Warning: Entries in 'tip_data' were reordered to match 'phylo$tip.label.
 #> 
-#> 2026-12-17 11:01:03.051186 - Fit 1 evolutionary model(s): ER.
+#> 2026-12-17 11:51:04.753419 - Fit 1 evolutionary model(s): ER.
 #> 
 #> ------ ER model ------ 
 #> 
@@ -187,11 +187,11 @@ Ponerinae_cat_3lvl_data_old_calib <- prepare_trait_data(
 #>  'res' -- optimization iteration summary
 #>  'opt' -- maximum likelihood parameter estimates
 #> 
-#> 2026-12-17 11:01:06.464135 - Compare model fits.
+#> 2026-12-17 11:51:08.281362 - Compare model fits.
 #> 
 #>    model      logL k      AIC     AICc delta_AICc Akaike_weights rank
 #> ER    ER -45.66509 1 93.33017 93.33278          0            100    1
-#> 2026-12-17 11:01:06.465568 - Run simulations for stochastic mapping.
+#> 2026-12-17 11:51:08.282212 - Run simulations for stochastic mapping.
 #> 
 #> make.simmap is sampling character histories conditioned on
 #> the transition matrix
@@ -207,102 +207,102 @@ Ponerinae_cat_3lvl_data_old_calib <- prepare_trait_data(
 #>     arboreal subterranean  terricolous 
 #>    0.3333333    0.3333333    0.3333333 
 #> Done.
-#> 2026-12-17 11:02:48.05162 - Extract ACE as posterior sampling from stochastic mapping.
-#> 2026-12-17 11:02:50.667252 - Create densityMaps by summarizing simulations of evolutionary history (simmaps).
+#> 2026-12-17 11:52:35.536543 - Extract ACE as posterior sampling from stochastic mapping.
+#> 2026-12-17 11:52:38.164488 - Create densityMaps by summarizing simulations of evolutionary history (simmaps).
 #> 
-#> 2026-12-17 11:02:54.169352 - Posterior probability computed for edge n°100/3066
-#> 2026-12-17 11:02:55.439395 - Posterior probability computed for edge n°200/3066
-#> 2026-12-17 11:02:56.278446 - Posterior probability computed for edge n°300/3066
-#> 2026-12-17 11:02:57.832738 - Posterior probability computed for edge n°400/3066
-#> 2026-12-17 11:02:58.428343 - Posterior probability computed for edge n°500/3066
-#> 2026-12-17 11:02:58.672397 - Posterior probability computed for edge n°600/3066
-#> 2026-12-17 11:02:58.975 - Posterior probability computed for edge n°700/3066
-#> 2026-12-17 11:02:59.232518 - Posterior probability computed for edge n°800/3066
-#> 2026-12-17 11:02:59.5242 - Posterior probability computed for edge n°900/3066
-#> 2026-12-17 11:02:59.829266 - Posterior probability computed for edge n°1000/3066
-#> 2026-12-17 11:03:00.136439 - Posterior probability computed for edge n°1100/3066
-#> 2026-12-17 11:03:00.686625 - Posterior probability computed for edge n°1200/3066
-#> 2026-12-17 11:03:01.222112 - Posterior probability computed for edge n°1300/3066
-#> 2026-12-17 11:03:02.048735 - Posterior probability computed for edge n°1400/3066
-#> 2026-12-17 11:03:02.595955 - Posterior probability computed for edge n°1500/3066
-#> 2026-12-17 11:03:03.538475 - Posterior probability computed for edge n°1600/3066
-#> 2026-12-17 11:03:04.438857 - Posterior probability computed for edge n°1700/3066
-#> 2026-12-17 11:03:05.097978 - Posterior probability computed for edge n°1800/3066
-#> 2026-12-17 11:03:05.632519 - Posterior probability computed for edge n°1900/3066
-#> 2026-12-17 11:03:06.072608 - Posterior probability computed for edge n°2000/3066
-#> 2026-12-17 11:03:06.682655 - Posterior probability computed for edge n°2100/3066
-#> 2026-12-17 11:03:07.365535 - Posterior probability computed for edge n°2200/3066
-#> 2026-12-17 11:03:08.205153 - Posterior probability computed for edge n°2300/3066
-#> 2026-12-17 11:03:08.795272 - Posterior probability computed for edge n°2400/3066
-#> 2026-12-17 11:03:09.351648 - Posterior probability computed for edge n°2500/3066
-#> 2026-12-17 11:03:10.034611 - Posterior probability computed for edge n°2600/3066
-#> 2026-12-17 11:03:11.044632 - Posterior probability computed for edge n°2700/3066
-#> 2026-12-17 11:03:12.567158 - Posterior probability computed for edge n°2800/3066
-#> 2026-12-17 11:03:14.305338 - Posterior probability computed for edge n°2900/3066
-#> 2026-12-17 11:03:15.830523 - Posterior probability computed for edge n°3000/3066
-#> 2026-12-17 11:03:16.773253 - Posterior probabilities computed for State = arboreal - n°1/3
-#> 2026-12-17 11:03:19.44842 - Posterior probability computed for edge n°100/3066
-#> 2026-12-17 11:03:20.182439 - Posterior probability computed for edge n°200/3066
-#> 2026-12-17 11:03:21.206419 - Posterior probability computed for edge n°300/3066
-#> 2026-12-17 11:03:22.852296 - Posterior probability computed for edge n°400/3066
-#> 2026-12-17 11:03:23.483248 - Posterior probability computed for edge n°500/3066
-#> 2026-12-17 11:03:23.777402 - Posterior probability computed for edge n°600/3066
-#> 2026-12-17 11:03:24.108683 - Posterior probability computed for edge n°700/3066
-#> 2026-12-17 11:03:24.377749 - Posterior probability computed for edge n°800/3066
-#> 2026-12-17 11:03:24.687054 - Posterior probability computed for edge n°900/3066
-#> 2026-12-17 11:03:25.657071 - Posterior probability computed for edge n°1000/3066
-#> 2026-12-17 11:03:25.947921 - Posterior probability computed for edge n°1100/3066
-#> 2026-12-17 11:03:26.479388 - Posterior probability computed for edge n°1200/3066
-#> 2026-12-17 11:03:27.01113 - Posterior probability computed for edge n°1300/3066
-#> 2026-12-17 11:03:27.830487 - Posterior probability computed for edge n°1400/3066
-#> 2026-12-17 11:03:28.363431 - Posterior probability computed for edge n°1500/3066
-#> 2026-12-17 11:03:29.298513 - Posterior probability computed for edge n°1600/3066
-#> 2026-12-17 11:03:30.193338 - Posterior probability computed for edge n°1700/3066
-#> 2026-12-17 11:03:30.839327 - Posterior probability computed for edge n°1800/3066
-#> 2026-12-17 11:03:31.350069 - Posterior probability computed for edge n°1900/3066
-#> 2026-12-17 11:03:31.783157 - Posterior probability computed for edge n°2000/3066
-#> 2026-12-17 11:03:32.35125 - Posterior probability computed for edge n°2100/3066
-#> 2026-12-17 11:03:33.021959 - Posterior probability computed for edge n°2200/3066
-#> 2026-12-17 11:03:33.849269 - Posterior probability computed for edge n°2300/3066
-#> 2026-12-17 11:03:34.429332 - Posterior probability computed for edge n°2400/3066
-#> 2026-12-17 11:03:34.962956 - Posterior probability computed for edge n°2500/3066
-#> 2026-12-17 11:03:35.633147 - Posterior probability computed for edge n°2600/3066
-#> 2026-12-17 11:03:36.568116 - Posterior probability computed for edge n°2700/3066
-#> 2026-12-17 11:03:38.101976 - Posterior probability computed for edge n°2800/3066
-#> 2026-12-17 11:03:39.808908 - Posterior probability computed for edge n°2900/3066
-#> 2026-12-17 11:03:41.29953 - Posterior probability computed for edge n°3000/3066
-#> 2026-12-17 11:03:42.22137 - Posterior probabilities computed for State = subterranean - n°2/3
-#> 2026-12-17 11:03:45.048999 - Posterior probability computed for edge n°100/3066
-#> 2026-12-17 11:03:45.847466 - Posterior probability computed for edge n°200/3066
-#> 2026-12-17 11:03:46.757173 - Posterior probability computed for edge n°300/3066
-#> 2026-12-17 11:03:48.429623 - Posterior probability computed for edge n°400/3066
-#> 2026-12-17 11:03:49.070837 - Posterior probability computed for edge n°500/3066
-#> 2026-12-17 11:03:49.333631 - Posterior probability computed for edge n°600/3066
-#> 2026-12-17 11:03:49.66953 - Posterior probability computed for edge n°700/3066
-#> 2026-12-17 11:03:50.583961 - Posterior probability computed for edge n°800/3066
-#> 2026-12-17 11:03:50.873349 - Posterior probability computed for edge n°900/3066
-#> 2026-12-17 11:03:51.179355 - Posterior probability computed for edge n°1000/3066
-#> 2026-12-17 11:03:51.467444 - Posterior probability computed for edge n°1100/3066
-#> 2026-12-17 11:03:51.992159 - Posterior probability computed for edge n°1200/3066
-#> 2026-12-17 11:03:52.506953 - Posterior probability computed for edge n°1300/3066
-#> 2026-12-17 11:03:53.326331 - Posterior probability computed for edge n°1400/3066
-#> 2026-12-17 11:03:53.852199 - Posterior probability computed for edge n°1500/3066
-#> 2026-12-17 11:03:54.781343 - Posterior probability computed for edge n°1600/3066
-#> 2026-12-17 11:03:55.671705 - Posterior probability computed for edge n°1700/3066
-#> 2026-12-17 11:03:56.306081 - Posterior probability computed for edge n°1800/3066
-#> 2026-12-17 11:03:56.819066 - Posterior probability computed for edge n°1900/3066
-#> 2026-12-17 11:03:57.242415 - Posterior probability computed for edge n°2000/3066
-#> 2026-12-17 11:03:57.816375 - Posterior probability computed for edge n°2100/3066
-#> 2026-12-17 11:03:58.4735 - Posterior probability computed for edge n°2200/3066
-#> 2026-12-17 11:03:59.328168 - Posterior probability computed for edge n°2300/3066
-#> 2026-12-17 11:03:59.896508 - Posterior probability computed for edge n°2400/3066
-#> 2026-12-17 11:04:00.446209 - Posterior probability computed for edge n°2500/3066
-#> 2026-12-17 11:04:01.10627 - Posterior probability computed for edge n°2600/3066
-#> 2026-12-17 11:04:02.086185 - Posterior probability computed for edge n°2700/3066
-#> 2026-12-17 11:04:03.571587 - Posterior probability computed for edge n°2800/3066
-#> 2026-12-17 11:04:05.27582 - Posterior probability computed for edge n°2900/3066
-#> 2026-12-17 11:04:06.765476 - Posterior probability computed for edge n°3000/3066
-#> 2026-12-17 11:04:07.667481 - Posterior probabilities computed for State = terricolous - n°3/3
+#> 2026-12-17 11:52:41.373203 - Posterior probability computed for edge n°100/3066
+#> 2026-12-17 11:52:42.028936 - Posterior probability computed for edge n°200/3066
+#> 2026-12-17 11:52:42.832166 - Posterior probability computed for edge n°300/3066
+#> 2026-12-17 11:52:44.339321 - Posterior probability computed for edge n°400/3066
+#> 2026-12-17 11:52:44.899486 - Posterior probability computed for edge n°500/3066
+#> 2026-12-17 11:52:45.143311 - Posterior probability computed for edge n°600/3066
+#> 2026-12-17 11:52:45.442471 - Posterior probability computed for edge n°700/3066
+#> 2026-12-17 11:52:45.693992 - Posterior probability computed for edge n°800/3066
+#> 2026-12-17 11:52:45.978615 - Posterior probability computed for edge n°900/3066
+#> 2026-12-17 11:52:46.274621 - Posterior probability computed for edge n°1000/3066
+#> 2026-12-17 11:52:46.571587 - Posterior probability computed for edge n°1100/3066
+#> 2026-12-17 11:52:47.084242 - Posterior probability computed for edge n°1200/3066
+#> 2026-12-17 11:52:47.58238 - Posterior probability computed for edge n°1300/3066
+#> 2026-12-17 11:52:48.362002 - Posterior probability computed for edge n°1400/3066
+#> 2026-12-17 11:52:48.873061 - Posterior probability computed for edge n°1500/3066
+#> 2026-12-17 11:52:49.746563 - Posterior probability computed for edge n°1600/3066
+#> 2026-12-17 11:52:50.580264 - Posterior probability computed for edge n°1700/3066
+#> 2026-12-17 11:52:51.196091 - Posterior probability computed for edge n°1800/3066
+#> 2026-12-17 11:52:51.691263 - Posterior probability computed for edge n°1900/3066
+#> 2026-12-17 11:52:52.12539 - Posterior probability computed for edge n°2000/3066
+#> 2026-12-17 11:52:52.672205 - Posterior probability computed for edge n°2100/3066
+#> 2026-12-17 11:52:53.312783 - Posterior probability computed for edge n°2200/3066
+#> 2026-12-17 11:52:54.104391 - Posterior probability computed for edge n°2300/3066
+#> 2026-12-17 11:52:54.648059 - Posterior probability computed for edge n°2400/3066
+#> 2026-12-17 11:52:55.157413 - Posterior probability computed for edge n°2500/3066
+#> 2026-12-17 11:52:55.780687 - Posterior probability computed for edge n°2600/3066
+#> 2026-12-17 11:52:56.649342 - Posterior probability computed for edge n°2700/3066
+#> 2026-12-17 11:52:58.001997 - Posterior probability computed for edge n°2800/3066
+#> 2026-12-17 11:52:59.588496 - Posterior probability computed for edge n°2900/3066
+#> 2026-12-17 11:53:00.961173 - Posterior probability computed for edge n°3000/3066
+#> 2026-12-17 11:53:01.823276 - Posterior probabilities computed for State = arboreal - n°1/3
+#> 2026-12-17 11:53:04.435872 - Posterior probability computed for edge n°100/3066
+#> 2026-12-17 11:53:05.128264 - Posterior probability computed for edge n°200/3066
+#> 2026-12-17 11:53:06.584811 - Posterior probability computed for edge n°300/3066
+#> 2026-12-17 11:53:07.840004 - Posterior probability computed for edge n°400/3066
+#> 2026-12-17 11:53:08.328568 - Posterior probability computed for edge n°500/3066
+#> 2026-12-17 11:53:08.544144 - Posterior probability computed for edge n°600/3066
+#> 2026-12-17 11:53:08.809949 - Posterior probability computed for edge n°700/3066
+#> 2026-12-17 11:53:09.038238 - Posterior probability computed for edge n°800/3066
+#> 2026-12-17 11:53:09.297283 - Posterior probability computed for edge n°900/3066
+#> 2026-12-17 11:53:09.568311 - Posterior probability computed for edge n°1000/3066
+#> 2026-12-17 11:53:09.82101 - Posterior probability computed for edge n°1100/3066
+#> 2026-12-17 11:53:10.2663 - Posterior probability computed for edge n°1200/3066
+#> 2026-12-17 11:53:10.750843 - Posterior probability computed for edge n°1300/3066
+#> 2026-12-17 11:53:11.476321 - Posterior probability computed for edge n°1400/3066
+#> 2026-12-17 11:53:11.955267 - Posterior probability computed for edge n°1500/3066
+#> 2026-12-17 11:53:12.733264 - Posterior probability computed for edge n°1600/3066
+#> 2026-12-17 11:53:13.486892 - Posterior probability computed for edge n°1700/3066
+#> 2026-12-17 11:53:14.043846 - Posterior probability computed for edge n°1800/3066
+#> 2026-12-17 11:53:14.496711 - Posterior probability computed for edge n°1900/3066
+#> 2026-12-17 11:53:14.876139 - Posterior probability computed for edge n°2000/3066
+#> 2026-12-17 11:53:15.368066 - Posterior probability computed for edge n°2100/3066
+#> 2026-12-17 11:53:15.947696 - Posterior probability computed for edge n°2200/3066
+#> 2026-12-17 11:53:16.663953 - Posterior probability computed for edge n°2300/3066
+#> 2026-12-17 11:53:17.147623 - Posterior probability computed for edge n°2400/3066
+#> 2026-12-17 11:53:17.629336 - Posterior probability computed for edge n°2500/3066
+#> 2026-12-17 11:53:18.196044 - Posterior probability computed for edge n°2600/3066
+#> 2026-12-17 11:53:18.985425 - Posterior probability computed for edge n°2700/3066
+#> 2026-12-17 11:53:20.205715 - Posterior probability computed for edge n°2800/3066
+#> 2026-12-17 11:53:21.68521 - Posterior probability computed for edge n°2900/3066
+#> 2026-12-17 11:53:22.930655 - Posterior probability computed for edge n°3000/3066
+#> 2026-12-17 11:53:23.71732 - Posterior probabilities computed for State = subterranean - n°2/3
+#> 2026-12-17 11:53:26.197587 - Posterior probability computed for edge n°100/3066
+#> 2026-12-17 11:53:26.856857 - Posterior probability computed for edge n°200/3066
+#> 2026-12-17 11:53:27.786438 - Posterior probability computed for edge n°300/3066
+#> 2026-12-17 11:53:29.237019 - Posterior probability computed for edge n°400/3066
+#> 2026-12-17 11:53:29.814832 - Posterior probability computed for edge n°500/3066
+#> 2026-12-17 11:53:30.060782 - Posterior probability computed for edge n°600/3066
+#> 2026-12-17 11:53:30.356725 - Posterior probability computed for edge n°700/3066
+#> 2026-12-17 11:53:30.631655 - Posterior probability computed for edge n°800/3066
+#> 2026-12-17 11:53:30.936434 - Posterior probability computed for edge n°900/3066
+#> 2026-12-17 11:53:31.906472 - Posterior probability computed for edge n°1000/3066
+#> 2026-12-17 11:53:32.160908 - Posterior probability computed for edge n°1100/3066
+#> 2026-12-17 11:53:32.609894 - Posterior probability computed for edge n°1200/3066
+#> 2026-12-17 11:53:33.052281 - Posterior probability computed for edge n°1300/3066
+#> 2026-12-17 11:53:33.73444 - Posterior probability computed for edge n°1400/3066
+#> 2026-12-17 11:53:34.183355 - Posterior probability computed for edge n°1500/3066
+#> 2026-12-17 11:53:34.956929 - Posterior probability computed for edge n°1600/3066
+#> 2026-12-17 11:53:35.690379 - Posterior probability computed for edge n°1700/3066
+#> 2026-12-17 11:53:36.252694 - Posterior probability computed for edge n°1800/3066
+#> 2026-12-17 11:53:36.712285 - Posterior probability computed for edge n°1900/3066
+#> 2026-12-17 11:53:37.086841 - Posterior probability computed for edge n°2000/3066
+#> 2026-12-17 11:53:37.585036 - Posterior probability computed for edge n°2100/3066
+#> 2026-12-17 11:53:38.176771 - Posterior probability computed for edge n°2200/3066
+#> 2026-12-17 11:53:38.890527 - Posterior probability computed for edge n°2300/3066
+#> 2026-12-17 11:53:39.394492 - Posterior probability computed for edge n°2400/3066
+#> 2026-12-17 11:53:39.867987 - Posterior probability computed for edge n°2500/3066
+#> 2026-12-17 11:53:40.425412 - Posterior probability computed for edge n°2600/3066
+#> 2026-12-17 11:53:41.222044 - Posterior probability computed for edge n°2700/3066
+#> 2026-12-17 11:53:42.452646 - Posterior probability computed for edge n°2800/3066
+#> 2026-12-17 11:53:43.95416 - Posterior probability computed for edge n°2900/3066
+#> 2026-12-17 11:53:45.220639 - Posterior probability computed for edge n°3000/3066
+#> 2026-12-17 11:53:46.012151 - Posterior probabilities computed for State = terricolous - n°3/3
 
 # Note that densityMaps are already produced by the [deepSTRAPP::prepare_trait_data()] function,
 # but for the sake of example, we can convert the simmaps stored in the output into densityMaps,
@@ -311,99 +311,99 @@ Ponerinae_cat_3lvl_data_old_calib <- prepare_trait_data(
 ## Convert simmaps to densityMaps as input format for deepSTRAPP
 Ponerinae_densityMaps <- convert_simmaps_to_densityMaps(
    simmaps = Ponerinae_cat_3lvl_data_old_calib$simmaps)
-#> 2026-12-17 11:04:10.611593 - Posterior probability computed for edge n°100/3066
-#> 2026-12-17 11:04:11.360214 - Posterior probability computed for edge n°200/3066
-#> 2026-12-17 11:04:12.270893 - Posterior probability computed for edge n°300/3066
-#> 2026-12-17 11:04:13.947186 - Posterior probability computed for edge n°400/3066
-#> 2026-12-17 11:04:14.590442 - Posterior probability computed for edge n°500/3066
-#> 2026-12-17 11:04:14.849777 - Posterior probability computed for edge n°600/3066
-#> 2026-12-17 11:04:15.173716 - Posterior probability computed for edge n°700/3066
-#> 2026-12-17 11:04:15.455965 - Posterior probability computed for edge n°800/3066
-#> 2026-12-17 11:04:15.778563 - Posterior probability computed for edge n°900/3066
-#> 2026-12-17 11:04:16.1092 - Posterior probability computed for edge n°1000/3066
-#> 2026-12-17 11:04:16.462165 - Posterior probability computed for edge n°1100/3066
-#> 2026-12-17 11:04:17.043664 - Posterior probability computed for edge n°1200/3066
-#> 2026-12-17 11:04:17.611207 - Posterior probability computed for edge n°1300/3066
-#> 2026-12-17 11:04:18.500948 - Posterior probability computed for edge n°1400/3066
-#> 2026-12-17 11:04:19.721751 - Posterior probability computed for edge n°1500/3066
-#> 2026-12-17 11:04:20.644415 - Posterior probability computed for edge n°1600/3066
-#> 2026-12-17 11:04:21.522726 - Posterior probability computed for edge n°1700/3066
-#> 2026-12-17 11:04:22.153294 - Posterior probability computed for edge n°1800/3066
-#> 2026-12-17 11:04:22.662402 - Posterior probability computed for edge n°1900/3066
-#> 2026-12-17 11:04:23.077872 - Posterior probability computed for edge n°2000/3066
-#> 2026-12-17 11:04:23.646106 - Posterior probability computed for edge n°2100/3066
-#> 2026-12-17 11:04:24.305126 - Posterior probability computed for edge n°2200/3066
-#> 2026-12-17 11:04:25.117945 - Posterior probability computed for edge n°2300/3066
-#> 2026-12-17 11:04:25.684084 - Posterior probability computed for edge n°2400/3066
-#> 2026-12-17 11:04:26.215568 - Posterior probability computed for edge n°2500/3066
-#> 2026-12-17 11:04:26.874464 - Posterior probability computed for edge n°2600/3066
-#> 2026-12-17 11:04:27.800797 - Posterior probability computed for edge n°2700/3066
-#> 2026-12-17 11:04:29.280048 - Posterior probability computed for edge n°2800/3066
-#> 2026-12-17 11:04:30.972306 - Posterior probability computed for edge n°2900/3066
-#> 2026-12-17 11:04:32.441031 - Posterior probability computed for edge n°3000/3066
-#> 2026-12-17 11:04:33.343934 - Posterior probabilities computed for State = arboreal - n°1/3
-#> 2026-12-17 11:04:36.023798 - Posterior probability computed for edge n°100/3066
-#> 2026-12-17 11:04:36.776021 - Posterior probability computed for edge n°200/3066
-#> 2026-12-17 11:04:37.689621 - Posterior probability computed for edge n°300/3066
-#> 2026-12-17 11:04:39.496367 - Posterior probability computed for edge n°400/3066
-#> 2026-12-17 11:04:40.132783 - Posterior probability computed for edge n°500/3066
-#> 2026-12-17 11:04:40.389276 - Posterior probability computed for edge n°600/3066
-#> 2026-12-17 11:04:40.718591 - Posterior probability computed for edge n°700/3066
-#> 2026-12-17 11:04:40.997366 - Posterior probability computed for edge n°800/3066
-#> 2026-12-17 11:04:41.30773 - Posterior probability computed for edge n°900/3066
-#> 2026-12-17 11:04:41.638058 - Posterior probability computed for edge n°1000/3066
-#> 2026-12-17 11:04:41.956731 - Posterior probability computed for edge n°1100/3066
-#> 2026-12-17 11:04:42.53107 - Posterior probability computed for edge n°1200/3066
-#> 2026-12-17 11:04:43.10218 - Posterior probability computed for edge n°1300/3066
-#> 2026-12-17 11:04:43.98857 - Posterior probability computed for edge n°1400/3066
-#> 2026-12-17 11:04:44.564925 - Posterior probability computed for edge n°1500/3066
-#> 2026-12-17 11:04:45.583111 - Posterior probability computed for edge n°1600/3066
-#> 2026-12-17 11:04:46.548297 - Posterior probability computed for edge n°1700/3066
-#> 2026-12-17 11:04:47.867316 - Posterior probability computed for edge n°1800/3066
-#> 2026-12-17 11:04:48.372724 - Posterior probability computed for edge n°1900/3066
-#> 2026-12-17 11:04:48.803458 - Posterior probability computed for edge n°2000/3066
-#> 2026-12-17 11:04:49.365949 - Posterior probability computed for edge n°2100/3066
-#> 2026-12-17 11:04:50.033662 - Posterior probability computed for edge n°2200/3066
-#> 2026-12-17 11:04:50.855884 - Posterior probability computed for edge n°2300/3066
-#> 2026-12-17 11:04:51.466634 - Posterior probability computed for edge n°2400/3066
-#> 2026-12-17 11:04:51.995178 - Posterior probability computed for edge n°2500/3066
-#> 2026-12-17 11:04:52.656794 - Posterior probability computed for edge n°2600/3066
-#> 2026-12-17 11:04:53.626656 - Posterior probability computed for edge n°2700/3066
-#> 2026-12-17 11:04:55.102345 - Posterior probability computed for edge n°2800/3066
-#> 2026-12-17 11:04:56.802326 - Posterior probability computed for edge n°2900/3066
-#> 2026-12-17 11:04:58.292977 - Posterior probability computed for edge n°3000/3066
-#> 2026-12-17 11:04:59.240424 - Posterior probabilities computed for State = subterranean - n°2/3
-#> 2026-12-17 11:05:02.058307 - Posterior probability computed for edge n°100/3066
-#> 2026-12-17 11:05:02.805425 - Posterior probability computed for edge n°200/3066
-#> 2026-12-17 11:05:03.71551 - Posterior probability computed for edge n°300/3066
-#> 2026-12-17 11:05:05.382771 - Posterior probability computed for edge n°400/3066
-#> 2026-12-17 11:05:06.018326 - Posterior probability computed for edge n°500/3066
-#> 2026-12-17 11:05:06.279262 - Posterior probability computed for edge n°600/3066
-#> 2026-12-17 11:05:06.616549 - Posterior probability computed for edge n°700/3066
-#> 2026-12-17 11:05:06.888124 - Posterior probability computed for edge n°800/3066
-#> 2026-12-17 11:05:07.20471 - Posterior probability computed for edge n°900/3066
-#> 2026-12-17 11:05:07.530337 - Posterior probability computed for edge n°1000/3066
-#> 2026-12-17 11:05:07.851882 - Posterior probability computed for edge n°1100/3066
-#> 2026-12-17 11:05:08.428544 - Posterior probability computed for edge n°1200/3066
-#> 2026-12-17 11:05:08.991796 - Posterior probability computed for edge n°1300/3066
-#> 2026-12-17 11:05:09.883092 - Posterior probability computed for edge n°1400/3066
-#> 2026-12-17 11:05:10.462578 - Posterior probability computed for edge n°1500/3066
-#> 2026-12-17 11:05:11.476627 - Posterior probability computed for edge n°1600/3066
-#> 2026-12-17 11:05:12.4335 - Posterior probability computed for edge n°1700/3066
-#> 2026-12-17 11:05:13.13423 - Posterior probability computed for edge n°1800/3066
-#> 2026-12-17 11:05:13.687401 - Posterior probability computed for edge n°1900/3066
-#> 2026-12-17 11:05:14.161977 - Posterior probability computed for edge n°2000/3066
-#> 2026-12-17 11:05:15.446285 - Posterior probability computed for edge n°2100/3066
-#> 2026-12-17 11:05:16.093871 - Posterior probability computed for edge n°2200/3066
-#> 2026-12-17 11:05:16.918374 - Posterior probability computed for edge n°2300/3066
-#> 2026-12-17 11:05:17.475839 - Posterior probability computed for edge n°2400/3066
-#> 2026-12-17 11:05:18.010732 - Posterior probability computed for edge n°2500/3066
-#> 2026-12-17 11:05:18.663229 - Posterior probability computed for edge n°2600/3066
-#> 2026-12-17 11:05:19.588201 - Posterior probability computed for edge n°2700/3066
-#> 2026-12-17 11:05:21.052481 - Posterior probability computed for edge n°2800/3066
-#> 2026-12-17 11:05:22.744902 - Posterior probability computed for edge n°2900/3066
-#> 2026-12-17 11:05:24.210036 - Posterior probability computed for edge n°3000/3066
-#> 2026-12-17 11:05:25.16133 - Posterior probabilities computed for State = terricolous - n°3/3
+#> 2026-12-17 11:53:48.739231 - Posterior probability computed for edge n°100/3066
+#> 2026-12-17 11:53:49.417953 - Posterior probability computed for edge n°200/3066
+#> 2026-12-17 11:53:50.236248 - Posterior probability computed for edge n°300/3066
+#> 2026-12-17 11:53:51.699253 - Posterior probability computed for edge n°400/3066
+#> 2026-12-17 11:53:52.271509 - Posterior probability computed for edge n°500/3066
+#> 2026-12-17 11:53:52.525529 - Posterior probability computed for edge n°600/3066
+#> 2026-12-17 11:53:52.83437 - Posterior probability computed for edge n°700/3066
+#> 2026-12-17 11:53:53.096757 - Posterior probability computed for edge n°800/3066
+#> 2026-12-17 11:53:53.390019 - Posterior probability computed for edge n°900/3066
+#> 2026-12-17 11:53:53.704142 - Posterior probability computed for edge n°1000/3066
+#> 2026-12-17 11:53:54.008988 - Posterior probability computed for edge n°1100/3066
+#> 2026-12-17 11:53:54.525445 - Posterior probability computed for edge n°1200/3066
+#> 2026-12-17 11:53:55.046035 - Posterior probability computed for edge n°1300/3066
+#> 2026-12-17 11:53:55.84343 - Posterior probability computed for edge n°1400/3066
+#> 2026-12-17 11:53:57.133976 - Posterior probability computed for edge n°1500/3066
+#> 2026-12-17 11:53:57.921547 - Posterior probability computed for edge n°1600/3066
+#> 2026-12-17 11:53:58.674796 - Posterior probability computed for edge n°1700/3066
+#> 2026-12-17 11:53:59.222033 - Posterior probability computed for edge n°1800/3066
+#> 2026-12-17 11:53:59.668273 - Posterior probability computed for edge n°1900/3066
+#> 2026-12-17 11:54:00.042753 - Posterior probability computed for edge n°2000/3066
+#> 2026-12-17 11:54:00.548168 - Posterior probability computed for edge n°2100/3066
+#> 2026-12-17 11:54:01.122111 - Posterior probability computed for edge n°2200/3066
+#> 2026-12-17 11:54:01.859595 - Posterior probability computed for edge n°2300/3066
+#> 2026-12-17 11:54:02.364985 - Posterior probability computed for edge n°2400/3066
+#> 2026-12-17 11:54:02.846156 - Posterior probability computed for edge n°2500/3066
+#> 2026-12-17 11:54:03.432714 - Posterior probability computed for edge n°2600/3066
+#> 2026-12-17 11:54:04.242262 - Posterior probability computed for edge n°2700/3066
+#> 2026-12-17 11:54:05.506713 - Posterior probability computed for edge n°2800/3066
+#> 2026-12-17 11:54:06.954762 - Posterior probability computed for edge n°2900/3066
+#> 2026-12-17 11:54:08.22085 - Posterior probability computed for edge n°3000/3066
+#> 2026-12-17 11:54:08.992592 - Posterior probabilities computed for State = arboreal - n°1/3
+#> 2026-12-17 11:54:11.607748 - Posterior probability computed for edge n°100/3066
+#> 2026-12-17 11:54:12.273055 - Posterior probability computed for edge n°200/3066
+#> 2026-12-17 11:54:13.07255 - Posterior probability computed for edge n°300/3066
+#> 2026-12-17 11:54:14.625569 - Posterior probability computed for edge n°400/3066
+#> 2026-12-17 11:54:15.194569 - Posterior probability computed for edge n°500/3066
+#> 2026-12-17 11:54:15.444315 - Posterior probability computed for edge n°600/3066
+#> 2026-12-17 11:54:15.757989 - Posterior probability computed for edge n°700/3066
+#> 2026-12-17 11:54:16.019825 - Posterior probability computed for edge n°800/3066
+#> 2026-12-17 11:54:16.317841 - Posterior probability computed for edge n°900/3066
+#> 2026-12-17 11:54:16.624115 - Posterior probability computed for edge n°1000/3066
+#> 2026-12-17 11:54:16.924368 - Posterior probability computed for edge n°1100/3066
+#> 2026-12-17 11:54:17.443449 - Posterior probability computed for edge n°1200/3066
+#> 2026-12-17 11:54:17.957944 - Posterior probability computed for edge n°1300/3066
+#> 2026-12-17 11:54:18.738458 - Posterior probability computed for edge n°1400/3066
+#> 2026-12-17 11:54:19.257841 - Posterior probability computed for edge n°1500/3066
+#> 2026-12-17 11:54:20.149627 - Posterior probability computed for edge n°1600/3066
+#> 2026-12-17 11:54:21.002812 - Posterior probability computed for edge n°1700/3066
+#> 2026-12-17 11:54:22.321065 - Posterior probability computed for edge n°1800/3066
+#> 2026-12-17 11:54:22.767398 - Posterior probability computed for edge n°1900/3066
+#> 2026-12-17 11:54:23.14303 - Posterior probability computed for edge n°2000/3066
+#> 2026-12-17 11:54:23.635667 - Posterior probability computed for edge n°2100/3066
+#> 2026-12-17 11:54:24.216789 - Posterior probability computed for edge n°2200/3066
+#> 2026-12-17 11:54:24.907358 - Posterior probability computed for edge n°2300/3066
+#> 2026-12-17 11:54:25.417009 - Posterior probability computed for edge n°2400/3066
+#> 2026-12-17 11:54:25.876374 - Posterior probability computed for edge n°2500/3066
+#> 2026-12-17 11:54:26.458729 - Posterior probability computed for edge n°2600/3066
+#> 2026-12-17 11:54:27.264589 - Posterior probability computed for edge n°2700/3066
+#> 2026-12-17 11:54:28.535764 - Posterior probability computed for edge n°2800/3066
+#> 2026-12-17 11:54:30.011595 - Posterior probability computed for edge n°2900/3066
+#> 2026-12-17 11:54:31.283054 - Posterior probability computed for edge n°3000/3066
+#> 2026-12-17 11:54:32.090605 - Posterior probabilities computed for State = subterranean - n°2/3
+#> 2026-12-17 11:54:34.784288 - Posterior probability computed for edge n°100/3066
+#> 2026-12-17 11:54:35.459729 - Posterior probability computed for edge n°200/3066
+#> 2026-12-17 11:54:36.26732 - Posterior probability computed for edge n°300/3066
+#> 2026-12-17 11:54:37.729583 - Posterior probability computed for edge n°400/3066
+#> 2026-12-17 11:54:38.300404 - Posterior probability computed for edge n°500/3066
+#> 2026-12-17 11:54:38.555739 - Posterior probability computed for edge n°600/3066
+#> 2026-12-17 11:54:38.867597 - Posterior probability computed for edge n°700/3066
+#> 2026-12-17 11:54:39.127537 - Posterior probability computed for edge n°800/3066
+#> 2026-12-17 11:54:39.425608 - Posterior probability computed for edge n°900/3066
+#> 2026-12-17 11:54:39.729121 - Posterior probability computed for edge n°1000/3066
+#> 2026-12-17 11:54:40.031407 - Posterior probability computed for edge n°1100/3066
+#> 2026-12-17 11:54:40.558198 - Posterior probability computed for edge n°1200/3066
+#> 2026-12-17 11:54:41.076292 - Posterior probability computed for edge n°1300/3066
+#> 2026-12-17 11:54:41.874435 - Posterior probability computed for edge n°1400/3066
+#> 2026-12-17 11:54:43.127135 - Posterior probability computed for edge n°1500/3066
+#> 2026-12-17 11:54:43.917295 - Posterior probability computed for edge n°1600/3066
+#> 2026-12-17 11:54:44.678545 - Posterior probability computed for edge n°1700/3066
+#> 2026-12-17 11:54:45.234673 - Posterior probability computed for edge n°1800/3066
+#> 2026-12-17 11:54:45.679374 - Posterior probability computed for edge n°1900/3066
+#> 2026-12-17 11:54:46.062398 - Posterior probability computed for edge n°2000/3066
+#> 2026-12-17 11:54:46.560216 - Posterior probability computed for edge n°2100/3066
+#> 2026-12-17 11:54:47.133785 - Posterior probability computed for edge n°2200/3066
+#> 2026-12-17 11:54:47.859236 - Posterior probability computed for edge n°2300/3066
+#> 2026-12-17 11:54:48.350779 - Posterior probability computed for edge n°2400/3066
+#> 2026-12-17 11:54:48.825233 - Posterior probability computed for edge n°2500/3066
+#> 2026-12-17 11:54:49.399497 - Posterior probability computed for edge n°2600/3066
+#> 2026-12-17 11:54:50.202328 - Posterior probability computed for edge n°2700/3066
+#> 2026-12-17 11:54:51.46236 - Posterior probability computed for edge n°2800/3066
+#> 2026-12-17 11:54:52.903404 - Posterior probability computed for edge n°2900/3066
+#> 2026-12-17 11:54:54.157692 - Posterior probability computed for edge n°3000/3066
+#> 2026-12-17 11:54:54.940868 - Posterior probabilities computed for State = terricolous - n°3/3
 
 # Plot densityMaps one by one
 plot(Ponerinae_densityMaps[[1]]) # densityMap for state n°1 ("arboreal")

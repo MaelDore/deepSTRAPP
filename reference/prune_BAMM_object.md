@@ -401,23 +401,23 @@ whale_BAMM_object_pruned <- prune_BAMM_object(
    BAMM_object = whale_BAMM_object,
    tips_to_prune = tips_without_data,
    verbose = TRUE)
-#> 2026-12-17 11:13:33.497679 - Pruning the phylogeny: 30 tip(s) removed, 57 tip(s) retained.
-#> 2026-12-17 11:13:33.500622 - Pruned phylogeny built. Root shifted by 0 time units. 23 branch(es) resulting from merging.
-#> 2026-12-17 11:13:33.500705 - Updating BAMM elements across 1000 posterior sample(s).
-#> 2026-12-17 11:13:33.539696 - BAMM elements pruned for posterior sample n°100/1000
-#> 2026-12-17 11:13:33.6072 - BAMM elements pruned for posterior sample n°200/1000
-#> 2026-12-17 11:13:33.645893 - BAMM elements pruned for posterior sample n°300/1000
-#> 2026-12-17 11:13:33.683536 - BAMM elements pruned for posterior sample n°400/1000
-#> 2026-12-17 11:13:33.721409 - BAMM elements pruned for posterior sample n°500/1000
-#> 2026-12-17 11:13:33.779952 - BAMM elements pruned for posterior sample n°600/1000
-#> 2026-12-17 11:13:33.821154 - BAMM elements pruned for posterior sample n°700/1000
-#> 2026-12-17 11:13:33.858904 - BAMM elements pruned for posterior sample n°800/1000
-#> 2026-12-17 11:13:33.896613 - BAMM elements pruned for posterior sample n°900/1000
-#> 2026-12-17 11:13:33.962429 - BAMM elements pruned for posterior sample n°1000/1000
-#> 2026-12-17 11:13:33.962618 - Recomputing the Marginal Shift Probability (MSP) tree on the pruned phylogeny.
-#> 2026-12-17 11:13:33.969905 - Pruning the Maximum A Posteriori probability (MAP) BAMM object.
-#> 2026-12-17 11:13:33.970734 - Pruning the Maximum Shift Credibility (MSC) BAMM object.
-#> 2026-12-17 11:13:33.971391 - Pruning of the BAMM object completed.
+#> 2026-12-17 12:02:44.521287 - Pruning the phylogeny: 30 tip(s) removed, 57 tip(s) retained.
+#> 2026-12-17 12:02:44.524393 - Pruned phylogeny built. Root shifted by 0 time units. 23 branch(es) resulting from merging.
+#> 2026-12-17 12:02:44.524499 - Updating BAMM elements across 1000 posterior sample(s).
+#> 2026-12-17 12:02:44.558552 - BAMM elements pruned for posterior sample n°100/1000
+#> 2026-12-17 12:02:44.590675 - BAMM elements pruned for posterior sample n°200/1000
+#> 2026-12-17 12:02:44.62191 - BAMM elements pruned for posterior sample n°300/1000
+#> 2026-12-17 12:02:44.653204 - BAMM elements pruned for posterior sample n°400/1000
+#> 2026-12-17 12:02:44.684575 - BAMM elements pruned for posterior sample n°500/1000
+#> 2026-12-17 12:02:44.735726 - BAMM elements pruned for posterior sample n°600/1000
+#> 2026-12-17 12:02:44.769603 - BAMM elements pruned for posterior sample n°700/1000
+#> 2026-12-17 12:02:44.801486 - BAMM elements pruned for posterior sample n°800/1000
+#> 2026-12-17 12:02:44.83217 - BAMM elements pruned for posterior sample n°900/1000
+#> 2026-12-17 12:02:44.899686 - BAMM elements pruned for posterior sample n°1000/1000
+#> 2026-12-17 12:02:44.899885 - Recomputing the Marginal Shift Probability (MSP) tree on the pruned phylogeny.
+#> 2026-12-17 12:02:44.907258 - Pruning the Maximum A Posteriori probability (MAP) BAMM object.
+#> 2026-12-17 12:02:44.908108 - Pruning the Maximum Shift Credibility (MSC) BAMM object.
+#> 2026-12-17 12:02:44.908644 - Pruning of the BAMM object completed.
 
 # Check structure of the pruned BAMM_object
 str(whale_BAMM_object_pruned, 1)
@@ -562,21 +562,21 @@ whale_BAMM_object_recomputed <- prune_BAMM_object(
    MRCA_node = 103,
    recompute_shift_configurations = TRUE,
    verbose = TRUE)
-#> 2026-12-17 11:13:36.491591 - Pruning the phylogeny: 15 tip(s) removed, 72 tip(s) retained.
-#> 2026-12-17 11:13:36.494556 - Pruned phylogeny built. Root shifted by 2.009 time units. 0 branch(es) resulting from merging.
-#> 2026-12-17 11:13:36.494725 - Updating BAMM elements across 1000 posterior sample(s).
-#> 2026-12-17 11:13:36.536059 - BAMM elements pruned for posterior sample n°100/1000
-#> 2026-12-17 11:13:36.575438 - BAMM elements pruned for posterior sample n°200/1000
-#> 2026-12-17 11:13:36.613875 - BAMM elements pruned for posterior sample n°300/1000
-#> 2026-12-17 11:13:36.652666 - BAMM elements pruned for posterior sample n°400/1000
-#> 2026-12-17 11:13:36.691236 - BAMM elements pruned for posterior sample n°500/1000
-#> 2026-12-17 11:13:36.745471 - BAMM elements pruned for posterior sample n°600/1000
-#> 2026-12-17 11:13:36.785668 - BAMM elements pruned for posterior sample n°700/1000
-#> 2026-12-17 11:13:36.825839 - BAMM elements pruned for posterior sample n°800/1000
-#> 2026-12-17 11:13:36.865073 - BAMM elements pruned for posterior sample n°900/1000
-#> 2026-12-17 11:13:36.906154 - BAMM elements pruned for posterior sample n°1000/1000
-#> 2026-12-17 11:13:36.906345 - Recomputing the Marginal Shift Probability (MSP) tree on the pruned phylogeny.
-#> 2026-12-17 11:13:36.913206 - Detecting the Maximum A Posteriori probability (MAP) configurations on the pruned phylogeny.
+#> 2026-12-17 12:02:46.652229 - Pruning the phylogeny: 15 tip(s) removed, 72 tip(s) retained.
+#> 2026-12-17 12:02:46.65479 - Pruned phylogeny built. Root shifted by 2.009 time units. 0 branch(es) resulting from merging.
+#> 2026-12-17 12:02:46.654923 - Updating BAMM elements across 1000 posterior sample(s).
+#> 2026-12-17 12:02:46.714846 - BAMM elements pruned for posterior sample n°100/1000
+#> 2026-12-17 12:02:46.749732 - BAMM elements pruned for posterior sample n°200/1000
+#> 2026-12-17 12:02:46.783112 - BAMM elements pruned for posterior sample n°300/1000
+#> 2026-12-17 12:02:46.8157 - BAMM elements pruned for posterior sample n°400/1000
+#> 2026-12-17 12:02:46.848116 - BAMM elements pruned for posterior sample n°500/1000
+#> 2026-12-17 12:02:46.89399 - BAMM elements pruned for posterior sample n°600/1000
+#> 2026-12-17 12:02:46.928081 - BAMM elements pruned for posterior sample n°700/1000
+#> 2026-12-17 12:02:46.961548 - BAMM elements pruned for posterior sample n°800/1000
+#> 2026-12-17 12:02:46.993915 - BAMM elements pruned for posterior sample n°900/1000
+#> 2026-12-17 12:02:47.148606 - BAMM elements pruned for posterior sample n°1000/1000
+#> 2026-12-17 12:02:47.148842 - Recomputing the Marginal Shift Probability (MSP) tree on the pruned phylogeny.
+#> 2026-12-17 12:02:47.161197 - Detecting the Maximum A Posteriori probability (MAP) configurations on the pruned phylogeny.
 #> Processing event data from data.frame
 #> 
 #> Discarded as burnin: GENERATIONS <  0
@@ -586,7 +586,7 @@ whale_BAMM_object_recomputed <- prune_BAMM_object(
 #> 
 #> Done with recursive sequence
 #> 
-#> 2026-12-17 11:13:37.177679 - Detecting the Maximum Shift Credibility (MSC) configurations on the pruned phylogeny.
+#> 2026-12-17 12:02:47.446743 - Detecting the Maximum Shift Credibility (MSC) configurations on the pruned phylogeny.
 #> Processing event data from data.frame
 #> 
 #> Discarded as burnin: GENERATIONS <  0
@@ -596,7 +596,7 @@ whale_BAMM_object_recomputed <- prune_BAMM_object(
 #> 
 #> Done with recursive sequence
 #> 
-#> 2026-12-17 11:13:37.257453 - Pruning of the BAMM object completed.
+#> 2026-12-17 12:02:47.54475 - Pruning of the BAMM object completed.
 
 # Compare the number of posterior samples supporting the MAP configuration
 length(whale_BAMM_object$MAP_indices)

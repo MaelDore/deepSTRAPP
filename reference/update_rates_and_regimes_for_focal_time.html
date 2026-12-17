@@ -74,7 +74,7 @@ branches overlapping the focal_time are shortened to the focal_time."><meta prop
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Update diversification rates/regimes mapped on a phylogeny up to a given time in the past</h1>
-      <small class="dont-index">Source: <a href="https://github.com/MaelDore/deepSTRAPP/blob/master/R/update_rates_and_regimes_for_focal_time.R" class="external-link"><code>R/update_rates_and_regimes_for_focal_time.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/MaelDore/deepSTRAPP/blob/v1.1.2/R/update_rates_and_regimes_for_focal_time.R" class="external-link"><code>R/update_rates_and_regimes_for_focal_time.R</code></a></small>
       <div class="d-none name"><code>update_rates_and_regimes_for_focal_time.Rd</code></div>
     </div>
 
@@ -265,16 +265,16 @@ the fraction of each segment length compared to the full depth of the initial tr
 <span class="r-in"><span>   update_all_elements <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
 <span class="r-in"><span>   keep_tip_labels <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
 <span class="r-in"><span>   verbose <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:13:45.92597 - Tip regimes/rates updated for BAMM posterior sample n°100/1000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:13:45.952536 - Tip regimes/rates updated for BAMM posterior sample n°200/1000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:13:45.977937 - Tip regimes/rates updated for BAMM posterior sample n°300/1000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:13:46.003262 - Tip regimes/rates updated for BAMM posterior sample n°400/1000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:13:46.027804 - Tip regimes/rates updated for BAMM posterior sample n°500/1000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:13:46.09574 - Tip regimes/rates updated for BAMM posterior sample n°600/1000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:13:46.120492 - Tip regimes/rates updated for BAMM posterior sample n°700/1000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:13:46.144021 - Tip regimes/rates updated for BAMM posterior sample n°800/1000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:13:46.164328 - Tip regimes/rates updated for BAMM posterior sample n°900/1000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 11:13:46.182501 - Tip regimes/rates updated for BAMM posterior sample n°1000/1000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 12:03:02.57102 - Tip regimes/rates updated for BAMM posterior sample n°100/1000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 12:03:02.587189 - Tip regimes/rates updated for BAMM posterior sample n°200/1000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 12:03:02.604208 - Tip regimes/rates updated for BAMM posterior sample n°300/1000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 12:03:02.620968 - Tip regimes/rates updated for BAMM posterior sample n°400/1000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 12:03:02.637733 - Tip regimes/rates updated for BAMM posterior sample n°500/1000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 12:03:02.666138 - Tip regimes/rates updated for BAMM posterior sample n°600/1000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 12:03:02.684539 - Tip regimes/rates updated for BAMM posterior sample n°700/1000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 12:03:02.701523 - Tip regimes/rates updated for BAMM posterior sample n°800/1000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 12:03:02.718086 - Tip regimes/rates updated for BAMM posterior sample n°900/1000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2026-12-17 12:03:02.736175 - Tip regimes/rates updated for BAMM posterior sample n°1000/1000</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Add "phylo" class to be compatible with phytools::nodeHeights()</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html" class="external-link">class</a></span><span class="op">(</span><span class="va">whale_BAMM_object</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/class.html" class="external-link">class</a></span><span class="op">(</span><span class="va">whale_BAMM_object</span><span class="op">)</span>, <span class="st">"phylo"</span><span class="op">)</span><span class="op">)</span></span></span>

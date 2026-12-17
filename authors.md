@@ -20,7 +20,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/MaelDore/deepSTRAPP/blob/master/inst/CITATION)
+[`inst/CITATION`](https://github.com/MaelDore/deepSTRAPP/blob/v1.1.2/inst/CITATION)
 
 Doré M, Blaimer BB (2026). “deepSTRAPP: An R package to assess trait-and
 range-dependent diversification dynamics over time.” *Methods in Ecology
