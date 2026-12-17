@@ -1,9 +1,9 @@
 ## R CMD check results
 
-0 errors | 0 warning | 2 notes
+0 errors | 0 warning | 3 notes
 
-* This is a minor update of an existing R package from v1.1.0 to v1.1.1 fixing a minor bug.
-* Notes are similar to the previous release (v1.1.0)
+* This is a minor update of an existing R package from v1.1.1 to v1.1.2 fixing a few minor bugs and updating the associated citation.
+* Notes are similar to the previous release (v1.1.1)
 
 * Note 1: 
 
@@ -22,7 +22,21 @@ Availability using Additional_repositories specification:
   ensuring the package is functional even if they are not installed.
   
   These suggested dependencies were already present in deepSTRAPP v1.1.0.
-
+  
+> Found the following (possibly) invalid URLs:
+   URL: https://support.posit.co/hc/en-us/articles/200486498-Package-Development-Prerequisites
+     From: README.md
+     Status: 403
+     Message: Forbidden
+  
+> Found the following (possibly) invalid DOIs:
+    DOI: https://doi.org/10.1111/2041-210x.70451
+      From: inst/CITATION
+      Status: 404
+      Message: Not Found
+      
+ Both URL are valid. They cannot be accessed for automatic checking as they are protected against connection from bots.
+   
 * Note 2:
 
 > checking installed package size ... NOTE
