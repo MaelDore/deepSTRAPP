@@ -1,6 +1,8 @@
-# deepSTRAPP 1.1.1.9000 (development version available on GitHub)
+# deepSTRAPP 1.1.2.9000 (development version available on GitHub)
 
-* Include all deepSTRAPP datasets that are to heavy to be included in the CRAN release.
+* Include all deepSTRAPP datasets that are too heavy to be included in the CRAN release.
+
+# deepSTRAPP 1.1.2
 
 * `prepare_trait_data()` now accepts biogeographic `tip_data` in which an area is only found within multi-area ranges (e.g., area `"C"` only in range `"BC"`).
 * `prepare_trait_data()` no longer fails when building density maps for a state or a range that is absent from the first stochastic map but present in other maps (e.g., a rarely visited range such as `"C"` or `"AC"`).
